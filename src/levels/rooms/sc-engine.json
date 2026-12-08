@@ -1,0 +1,217 @@
+{
+  "id": "sc-engine",
+  "world": 1,
+  "chapterId": "1-5",
+  "isSubRoom": true,
+  "name": "Heart of the Season Engine",
+  "subtitle": "Winter Was the Lock \u00b7 The Engine Was the Door",
+  "theme": "citadel",
+  "musicTrack": "citadel",
+  "playerStart": {
+    "x": 4,
+    "y": 16
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 16
+    },
+    "default": {
+      "x": 4,
+      "y": 16
+    },
+    "from_citadel": {
+      "x": 4,
+      "y": 16
+    }
+  },
+  "exits": [
+    {
+      "id": "door-engine-to-1-5",
+      "targetRoomId": "1-5",
+      "targetSpawnId": "from_engine",
+      "label": "Pale Keeper Sanctum",
+      "direction": "left"
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "FINAL PUZZLE: Preserve (T -> Freeze) the Fractured Conduit on the left, Kindle (T -> Fire) the Intact Conduit on the right, then approach the Altar!",
+  "map": [
+    "##########################################################",
+    "#........................................................#",
+    "#........................................................#",
+    "#........................................................#",
+    "#........................................................#",
+    "#........................................................#",
+    "#............========................========............#",
+    "#........................................................#",
+    "#........................................................#",
+    "#.......................==========.......................#",
+    "#........................................................#",
+    "#......======................................======......#",
+    "#........................................................#",
+    "#.................======..........======.................#",
+    "#........................................................#",
+    "#........................................................#",
+    "#........................................................#",
+    "##########################################################",
+    "##########################################################",
+    "##########################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "engineRing",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "engineAltar",
+      "x": 29,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "engineRing",
+      "x": 42,
+      "y": 16
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 16,
+      "doorId": "door-engine-to-1-5",
+      "targetRoomId": "1-5",
+      "targetSpawnId": "from_engine",
+      "label": "Pale Keeper Sanctum",
+      "direction": "left"
+    },
+    {
+      "type": "npc.echo",
+      "x": 46,
+      "y": 16,
+      "name": "The Echo",
+      "lines": [
+        "Preserve the fracture so the sleeping dark cannot wake. Kindle only what is whole.",
+        "I remember the bell you carried, Kio... though how can a memory know what has not yet rung?"
+      ]
+    },
+    {
+      "type": "season.gate",
+      "x": 14,
+      "y": 16,
+      "id": "engine-fracture-seal",
+      "mode": "preserve",
+      "kind": "molten_vent",
+      "width": 2,
+      "height": 3
+    },
+    {
+      "type": "quest.node",
+      "x": 16,
+      "y": 5,
+      "id": "sc-engine-preserve",
+      "questId": "citadel_engine",
+      "stepId": "preserve_fracture",
+      "label": "Preserve the Fractured Conduit",
+      "requiresMode": "preserve"
+    },
+    {
+      "type": "season.gate",
+      "x": 40,
+      "y": 16,
+      "id": "engine-hearth-lock",
+      "mode": "kindle",
+      "kind": "ice_barrier",
+      "width": 1,
+      "height": 3
+    },
+    {
+      "type": "quest.node",
+      "x": 41,
+      "y": 5,
+      "id": "sc-engine-kindle",
+      "questId": "citadel_engine",
+      "stepId": "kindle_intact",
+      "label": "Kindle the Intact Conduit",
+      "requiresMode": "kindle"
+    },
+    {
+      "type": "memory.trigger",
+      "x": 29,
+      "y": 8,
+      "id": "mem-cs13",
+      "cutsceneId": "CS13",
+      "label": "Season Engine Core (Final Choice)"
+    },
+    {
+      "type": "relic",
+      "x": 29,
+      "y": 15,
+      "id": "heart-crystal-core",
+      "name": "Measured Ember Core",
+      "kind": "echo",
+      "icon": "heartCrystal",
+      "lore": "A gentle warmth returns to Frostfall's hearths \u2014 yet behind the sealed door, a distant bell begins to ring."
+    },
+    {
+      "type": "coin",
+      "x": 14,
+      "y": 5
+    },
+    {
+      "type": "coin",
+      "x": 18,
+      "y": 5
+    },
+    {
+      "type": "coin",
+      "x": 39,
+      "y": 5
+    },
+    {
+      "type": "coin",
+      "x": 43,
+      "y": 5
+    },
+    {
+      "type": "coin",
+      "x": 27,
+      "y": 8
+    },
+    {
+      "type": "coin",
+      "x": 31,
+      "y": 8
+    },
+    {
+      "type": "goal",
+      "x": 52,
+      "y": 16
+    },
+    {
+      "type": "rope",
+      "x": 16,
+      "y": 5,
+      "height": 11
+    },
+    {
+      "type": "rope",
+      "x": 29,
+      "y": 8,
+      "height": 8
+    },
+    {
+      "type": "rope",
+      "x": 41,
+      "y": 5,
+      "height": 11
+    }
+  ]
+}

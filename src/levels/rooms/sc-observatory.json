@@ -1,0 +1,227 @@
+{
+  "id": "sc-observatory",
+  "world": 1,
+  "chapterId": "1-5",
+  "isSubRoom": true,
+  "name": "Starlight Observatory",
+  "subtitle": "Final Vigil of the Pale Keeper",
+  "theme": "citadel",
+  "musicTrack": "citadel",
+  "playerStart": {
+    "x": 4,
+    "y": 18
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 18
+    },
+    "default": {
+      "x": 4,
+      "y": 18
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 18
+    }
+  },
+  "exits": [
+    {
+      "id": "door-obs-to-1-5",
+      "targetRoomId": "1-5",
+      "targetSpawnId": "from_observatory",
+      "label": "Sky Citadel Bridge",
+      "direction": "down"
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Ride the Starlight Updrafts to witness the Observatory Final Memory and claim the last Heart & Bell Fragments!",
+  "map": [
+    "........................................................",
+    "........................................................",
+    "#......................................................#",
+    "#......................................................#",
+    "#......................................................#",
+    "#.........=======................========..............#",
+    "#......................................................#",
+    "#......................................................#",
+    "#.......................=======........................#",
+    "#....=======.............................=======.......#",
+    "#......................................................#",
+    "#...............=======................................#",
+    "#...................................======.............#",
+    "#.......======.........................................#",
+    "#..........................=======.....................#",
+    "#........................................=======.......#",
+    "#..............======..................................#",
+    "#......................................................#",
+    "#.................^^...................................#",
+    "######################.....#############################",
+    "######################.....#############################",
+    "########################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "engineRing",
+      "x": 6,
+      "y": 18
+    },
+    {
+      "type": "prop",
+      "prop": "shrineEcho",
+      "x": 27,
+      "y": 7
+    },
+    {
+      "type": "prop",
+      "prop": "engineRing",
+      "x": 46,
+      "y": 18
+    },
+    {
+      "type": "npc.tavi",
+      "x": 9,
+      "y": 18,
+      "name": "Tavi the Cartographer",
+      "lines": [
+        "We made it all the way above the clouds! Here is the Sky Citadel Region Map.",
+        "Every chamber of Elarune is now charted \u2014 go finish what you began, Kio!"
+      ]
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 18,
+      "doorId": "door-obs-to-1-5",
+      "targetRoomId": "1-5",
+      "targetSpawnId": "from_observatory",
+      "label": "Sky Citadel Bridge",
+      "direction": "down"
+    },
+    {
+      "type": "wind",
+      "x": 24,
+      "y": 19,
+      "width": 3,
+      "height": 11
+    },
+    {
+      "type": "wind",
+      "x": 47,
+      "y": 17,
+      "width": 3,
+      "height": 9
+    },
+    {
+      "type": "memory.trigger",
+      "x": 27,
+      "y": 7,
+      "id": "mem-cs10",
+      "cutsceneId": "CS10",
+      "label": "Observatory Final Memory"
+    },
+    {
+      "type": "pickup.item",
+      "x": 12,
+      "y": 4,
+      "id": "hf-sc-obs",
+      "itemId": "heart_fragment",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 36,
+      "y": 4,
+      "id": "bf-sc-obs",
+      "itemId": "bell_fragment",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 7,
+      "y": 8,
+      "id": "seed-winter-guard",
+      "itemId": "winter_guard",
+      "amount": 1
+    },
+    {
+      "type": "relic",
+      "x": 44,
+      "y": 8,
+      "id": "citadel-seal-observatory",
+      "name": "Starlight Vigil Tablet",
+      "kind": "echo",
+      "icon": "citadelSeal",
+      "lore": "The Keeper gave away his own warmth so Elarune would survive long enough for one ember to return."
+    },
+    {
+      "type": "coin",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 34,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 38,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 29,
+      "y": 13
+    },
+    {
+      "type": "enemy.shard_harrier",
+      "x": 18,
+      "y": 8
+    },
+    {
+      "type": "enemy.citadel_sentry",
+      "x": 33,
+      "y": 18
+    },
+    {
+      "type": "enemy.oathbound_knight",
+      "x": 42,
+      "y": 18
+    },
+    {
+      "type": "goal",
+      "x": 52,
+      "y": 18
+    },
+    {
+      "type": "rope",
+      "x": 12,
+      "y": 4,
+      "height": 14
+    },
+    {
+      "type": "rope",
+      "x": 27,
+      "y": 7,
+      "height": 11
+    },
+    {
+      "type": "rope",
+      "x": 36,
+      "y": 4,
+      "height": 14
+    }
+  ]
+}

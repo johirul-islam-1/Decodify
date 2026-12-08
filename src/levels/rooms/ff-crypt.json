@@ -1,0 +1,230 @@
+{
+  "id": "ff-crypt",
+  "world": 1,
+  "chapterId": "1-1",
+  "isSubRoom": true,
+  "name": "Frostfall Sealed Crypt",
+  "subtitle": "Buried Vault Beneath the Snowbridge",
+  "theme": "frostfall",
+  "musicTrack": "frostfall",
+  "playerStart": {
+    "x": 4,
+    "y": 16
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 16
+    },
+    "default": {
+      "x": 4,
+      "y": 16
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 16
+    },
+    "from_crystal": {
+      "x": 47,
+      "y": 8
+    }
+  },
+  "exits": [
+    {
+      "id": "door-crypt-to-1-1",
+      "targetRoomId": "1-1",
+      "targetSpawnId": "from_crypt",
+      "label": "Frostfall Bridge",
+      "direction": "up"
+    },
+    {
+      "id": "door-crypt-to-vault",
+      "targetRoomId": "cd-vault",
+      "targetSpawnId": "from_crypt",
+      "label": "Echo Aqueduct -> Crystal Vault",
+      "direction": "right",
+      "requires": {
+        "abilities": [
+          "echoSight"
+        ]
+      }
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Dash across the crypt chasm. Wall-jump the western shaft for a hidden Heart Fragment!",
+  "map": [
+    "####################################################",
+    "#..................................................#",
+    "#..................................................#",
+    "#....######........................................#",
+    "#....#....#........................................#",
+    "#....#....#......=======...........................#",
+    "#....#====#........................................#",
+    "#....#....#.....................======.............#",
+    "#....#....#........................................#",
+    "#....#....#..............................###########",
+    "#....#....#............======......................#",
+    "#.........#........................................#",
+    "#...===...#.....======..............======.........#",
+    "#..................................................#",
+    "#..................======..........................#",
+    "#.........................S........................#",
+    "#.............^^.....................^^............#",
+    "################.....###############....############",
+    "################.....###############....############",
+    "####################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "frostPillar",
+      "x": 6,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "lampSnow",
+      "x": 26,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "shrineEcho",
+      "x": 44,
+      "y": 8
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 16,
+      "doorId": "door-crypt-to-1-1",
+      "targetRoomId": "1-1",
+      "targetSpawnId": "from_crypt",
+      "label": "Frostfall Bridge",
+      "direction": "up"
+    },
+    {
+      "type": "room.door",
+      "x": 49,
+      "y": 8,
+      "doorId": "door-crypt-to-vault",
+      "targetRoomId": "cd-vault",
+      "targetSpawnId": "from_crypt",
+      "label": "Echo Aqueduct -> Crystal Vault",
+      "direction": "right",
+      "requires": {
+        "abilities": [
+          "echoSight"
+        ]
+      }
+    },
+    {
+      "type": "season.gate",
+      "x": 14,
+      "y": 16,
+      "id": "ff-crypt-inscriptions",
+      "mode": "kindle",
+      "kind": "inscriptions",
+      "width": 1,
+      "height": 3
+    },
+    {
+      "type": "icewall",
+      "x": 32,
+      "y": 16
+    },
+    {
+      "type": "pickup.item",
+      "x": 7,
+      "y": 5,
+      "id": "hf-ff-crypt",
+      "itemId": "heart_fragment",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 20,
+      "y": 4,
+      "id": "seed-warm-thread",
+      "itemId": "warm_thread",
+      "amount": 1
+    },
+    {
+      "type": "relic",
+      "x": 43,
+      "y": 16,
+      "id": "echo-frostfall-crypt",
+      "name": "Aqueduct Seal Tablet",
+      "kind": "echo",
+      "icon": "echoRelic",
+      "lore": "An old stone channel once carried spring meltwater straight from Crystal Depths."
+    },
+    {
+      "type": "coin",
+      "x": 18,
+      "y": 13
+    },
+    {
+      "type": "coin",
+      "x": 20,
+      "y": 13
+    },
+    {
+      "type": "coin",
+      "x": 24,
+      "y": 9
+    },
+    {
+      "type": "coin",
+      "x": 26,
+      "y": 9
+    },
+    {
+      "type": "coin",
+      "x": 34,
+      "y": 6
+    },
+    {
+      "type": "coin",
+      "x": 36,
+      "y": 6
+    },
+    {
+      "type": "enemy.stalker",
+      "x": 29,
+      "y": 16
+    },
+    {
+      "type": "enemy.wisp",
+      "x": 20,
+      "y": 9
+    },
+    {
+      "type": "enemy.frostling",
+      "x": 45,
+      "y": 16
+    },
+    {
+      "type": "goal",
+      "x": 48,
+      "y": 16
+    },
+    {
+      "type": "rope",
+      "x": 8,
+      "y": 4,
+      "height": 12
+    },
+    {
+      "type": "rope",
+      "x": 22,
+      "y": 4,
+      "height": 12
+    }
+  ]
+}

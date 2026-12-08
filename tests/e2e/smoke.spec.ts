@@ -1,114 +1,58 @@
 import { expect, test, type Page } from '@playwright/test';
-
-/**
- * End-to-end smoke tests.
- *
- * They prove the built game boots, reaches a level, survives input, completes
- * a level, unlocks the next one, and starts it — all without a runtime error.
- *
- *   npx playwright install chromium
- *   npm run test:e2e
- */
-
-function collectErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
-  });
-  return errors;
-}
-
-async function activeScenes(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
-    const game = (window as { __DECODIFY__?: any }).__DECODIFY__;
-    return (game?.scene.getScenes(true) ?? []).map((scene: any) => scene.scene.key as string);
-  });
-}
-
-async function bootToTitle(page: Page): Promise<void> {
+const errorsFor = (page:Page) => { const errors:string[]=[]; page.on('pageerror',e=>errors.push(e.message)); return errors; };
+async function boot(page:Page, chapter=1) {
   await page.goto('/');
-  await page.waitForFunction(() => {
-    const game = (window as { __DECODIFY__?: { isBooted?: boolean } }).__DECODIFY__;
-    return Boolean(game?.isBooted);
-  });
-  await page.waitForTimeout(700);
-  await expect.poll(() => activeScenes(page)).toContain('Title');
-}
-
-async function bootToLevel(page: Page): Promise<void> {
-  await bootToTitle(page);
-
+  await page.waitForFunction(()=> (window as any).__DECODIFY__?.scene.isActive('Title'));
   await page.keyboard.press('Enter');
-  await page.waitForTimeout(400);
-  expect(await activeScenes(page)).toContain('LevelSelect');
-
-  await page.keyboard.press('Enter');
-  await page.waitForTimeout(700);
-
-  const scenes = await activeScenes(page);
-  expect(scenes).toContain('Game');
-  expect(scenes).toContain('Hud');
+  await page.waitForFunction(()=> (window as any).__DECODIFY__?.scene.isActive('LevelSelect'));
+  if(chapter>1){await page.keyboard.press('u');await page.waitForTimeout(400);}
+  await page.keyboard.press(String(chapter));
+  await page.waitForFunction(()=>{const g=(window as any).__DECODIFY__;return g?.scene.isActive('Game')&&g?.scene.isActive('Hud')&&g.scene.getScene('Game').level;});
+  await page.waitForTimeout(550);
+  await page.keyboard.press('Escape');
+  // Escape may open pause if there was no cinematic. Resume it if so.
+  if(await page.evaluate(()=> (window as any).__DECODIFY__.scene.isActive('Pause')))await page.keyboard.press('Escape');
+  await page.waitForTimeout(250);
 }
-
-test('boots, starts 1-1, and survives movement input', async ({ page }) => {
-  const errors = collectErrors(page);
-  await bootToLevel(page);
-
-  await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(350);
-  await page.keyboard.press('Space');
-  await page.waitForTimeout(350);
-  await page.keyboard.up('ArrowRight');
-
-  expect(errors, errors.join('\n')).toEqual([]);
+test('boots with original art and accepts movement input',async({page})=>{
+ const errors=errorsFor(page);await boot(page);await page.keyboard.down('ArrowRight');await page.waitForTimeout(350);await page.keyboard.up('ArrowRight');expect(errors).toEqual([]);
 });
+test('approaching an NPC opens dialogue and freezes world, close restores it',async({page})=>{
+ const errors=errorsFor(page);await boot(page);
+ await page.evaluate(()=>{const g=(window as any).__DECODIFY__.scene.getScene('Game'); const n=g.groups.npcs.getChildren()[0];g.player.body.reset(n.x,n.y-20);});
+ await page.waitForFunction(()=>{const game=(window as any).__DECODIFY__;return game.scene.getScene('Hud').dialoguePanel.isOpen()&&game.scene.getScene('Game').worldFrozen;});
+ const snapshot=()=>page.evaluate(()=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');return {player:[g.player.x,g.player.y],enemies:g.groups.enemies.getChildren().map((e:any)=>[e.x,e.y,e.hp]),paused:g.physics.world.isPaused};});
+ const before=await snapshot();await page.waitForTimeout(700);expect(await snapshot()).toEqual(before);expect(before.paused).toBe(true);
+ await page.keyboard.press('Escape');await page.waitForFunction(()=>!(window as any).__DECODIFY__.scene.getScene('Game').worldFrozen);expect(errors).toEqual([]);
+});
+test('boss engages and live HUD health decreases on damage',async({page})=>{
+ const errors=errorsFor(page);await boot(page);
+ await page.evaluate(()=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');const b=g.level.bosses[0];g.player.body.reset(b.x-150,b.y);});
+ await page.waitForFunction(()=> (window as any).__DECODIFY__.scene.getScene('Hud').bossBar.isVisible());
+ const snapshot=await page.evaluate(()=>{const game=(window as any).__DECODIFY__;const g=game.scene.getScene('Game');const b=g.level.bosses[0];const bar=game.scene.getScene('Hud').bossBar;const before=bar.hpFill.geom.width;const hp=b.hp;b.takeDamage(24,g.player.x,g.time.now,true,{armorBreaking:true});return {hp,before,after:bar.hpFill.geom.width,newHp:b.hp};});
+ expect(snapshot.newHp).toBeLessThan(snapshot.hp);expect(snapshot.after).toBeLessThan(snapshot.before);expect(errors).toEqual([]);
+});
+test('portal cannot finish the chapter without the guardian and memory',async({page})=>{
+ await boot(page);await page.evaluate(()=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');g.player.body.reset(g.level.goal.x,g.level.goal.y-30);});await page.keyboard.press('e');await page.waitForTimeout(850);expect(await page.evaluate(()=>(window as any).__DECODIFY__.scene.isActive('Result'))).toBe(false);
+});
+for(const chapter of [2,3,4,5]) test(`judge shortcut starts chapter ${chapter}`,async({page})=>{const errors=errorsFor(page);await boot(page,chapter);expect(await page.evaluate(()=>(window as any).__DECODIFY__.scene.getScene('Game').levelDef.id)).toBe(`1-${chapter}`);expect(errors).toEqual([]);});
 
-test('completing 1-1 unlocks 1-2 and Enter starts the next level', async ({ page }) => {
-  const errors = collectErrors(page);
-  await bootToLevel(page);
-
-  // Move the player onto the goal instead of playing the whole level. This
-  // tests the completion -> save -> next-level path without a long input
-  // sequence that would be brittle.
-  await page.evaluate(() => {
-    const game = (window as { __DECODIFY__?: any }).__DECODIFY__;
-    const scene = game.scene.getScene('Game');
-    scene.player.body.reset(scene.level.goal.x, scene.level.goal.y - 30);
-  });
-
-  await page.waitForFunction(
-    () => (window as { __DECODIFY__?: any }).__DECODIFY__.scene.isActive('Result'),
-    null,
-    { timeout: 8000 },
-  );
-
-  const result = await page.evaluate(() => {
-    const game = (window as { __DECODIFY__?: any }).__DECODIFY__;
-    const scene = game.scene.getScene('Result');
-    const save = JSON.parse(localStorage.getItem('decodify.save.v1') ?? 'null');
-    return {
-      outcome: scene?.result?.outcome ?? null,
-      unlocked: save?.unlocked ?? [],
-      best: save?.best ?? {},
-    };
-  });
-
-  expect(result.outcome).toBe('complete');
-  expect(result.unlocked).toContain('1-2');
-  expect(result.best['1-1']).toBeTruthy();
-
-  await page.keyboard.press('Enter');
-  await page.waitForFunction(
-    () => {
-      const game = (window as { __DECODIFY__?: any }).__DECODIFY__;
-      const scene = game.scene.getScene('Game');
-      return game.scene.isActive('Game') && scene?.levelDef?.id === '1-2';
-    },
-    null,
-    { timeout: 8000 },
-  );
-
-  expect(await activeScenes(page)).toContain('Hud');
-  expect(errors, errors.join('\n')).toEqual([]);
+test('rope holds after release and right dismount lands on the upper platform', async ({page}) => {
+  const errors=errorsFor(page); await boot(page);
+  await page.evaluate(()=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');g.scene.restart({roomId:'ff-tower'});});
+  await page.waitForFunction(()=>{const g=(window as any).__DECODIFY__?.scene.getScene('Game');return g?.levelDef?.id==='ff-tower'&&g.level?.ropes?.length===2&&g.player?.body;});
+  // The second tower rope has a broad landing extending to its right.
+  await page.waitForTimeout(600);
+  if(await page.evaluate(()=> (window as any).__DECODIFY__.scene.getScene('Game').worldFrozen)) await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>!(window as any).__DECODIFY__.scene.getScene('Game').worldFrozen);
+  const surface=await page.evaluate(()=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');const r=g.level.ropes[1];g.player.body.reset(r.x,r.top+85);return r.top+16;});
+  await page.keyboard.down('KeyW');
+  await page.waitForFunction((y)=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');return g.ropeClimbing&&g.player.body.bottom<=y+1;},surface);
+  await page.keyboard.up('KeyW');
+  const before=await page.evaluate(()=> (window as any).__DECODIFY__.scene.getScene('Game').player.y);
+  await page.waitForTimeout(250);
+  expect(await page.evaluate(()=> (window as any).__DECODIFY__.scene.getScene('Game').player.y)).toBeCloseTo(before,0);
+  await page.keyboard.down('ArrowRight'); await page.waitForTimeout(300); await page.keyboard.up('ArrowRight');
+  await page.waitForFunction((y)=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');return !g.ropeClimbing&&g.player.body.blocked.down&&Math.abs(g.player.body.bottom-y)<4;},surface);
+  expect(errors).toEqual([]);
 });

@@ -1,0 +1,269 @@
+{
+  "id": "ef-conduits",
+  "world": 1,
+  "chapterId": "1-4",
+  "isSubRoom": true,
+  "name": "Conduit Pressure Hall",
+  "subtitle": "Molten Valves & Repaired Frostfall Lift",
+  "theme": "forge",
+  "musicTrack": "forge",
+  "playerStart": {
+    "x": 4,
+    "y": 18
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 18
+    },
+    "default": {
+      "x": 4,
+      "y": 18
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 18
+    },
+    "from_frostfall": {
+      "x": 54,
+      "y": 7
+    }
+  },
+  "exits": [
+    {
+      "id": "door-conduits-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_conduits",
+      "label": "Ember Forge Main",
+      "direction": "up"
+    },
+    {
+      "id": "door-conduits-to-frostfall",
+      "targetRoomId": "1-1",
+      "targetSpawnId": "from_forge_lift",
+      "label": "Repaired Lift -> Frostfall",
+      "direction": "up"
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Use Preserve (T) to stabilize molten vents and repair the Pressure Conduits. Pull the upper lever to unlock the Frostfall Lift!",
+  "map": [
+    "############################################################",
+    "#..........................................................#",
+    "#..........................................................#",
+    "#..........................................................#",
+    "#..........................................................#",
+    "#.............========..............=======................#",
+    "#..........................................................#",
+    "#..........................................................#",
+    "#.....=======...............======..............############",
+    "#..........................................................#",
+    "#..................======.................======...........#",
+    "#..........................................................#",
+    "#..........======..................======..................#",
+    "#..........................................................#",
+    "#.....=======............=======..............=======......#",
+    "#..........................................................#",
+    "#..................======..............======..............#",
+    "#....................................S.....................#",
+    "#............^^..............................^^............#",
+    "##################....##################....################",
+    "##################....##################....################",
+    "############################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "fireVent",
+      "x": 16,
+      "y": 18
+    },
+    {
+      "type": "prop",
+      "prop": "fireVent",
+      "x": 31,
+      "y": 18
+    },
+    {
+      "type": "prop",
+      "prop": "hearth",
+      "x": 51,
+      "y": 7
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 18,
+      "doorId": "door-conduits-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_conduits",
+      "label": "Ember Forge Main",
+      "direction": "up"
+    },
+    {
+      "type": "room.door",
+      "x": 56,
+      "y": 7,
+      "doorId": "door-conduits-to-frostfall",
+      "targetRoomId": "1-1",
+      "targetSpawnId": "from_forge_lift",
+      "label": "Repaired Lift -> Frostfall",
+      "direction": "up"
+    },
+    {
+      "type": "platform.moving",
+      "x": 18,
+      "y": 18,
+      "dx": 3,
+      "dy": 0,
+      "speed": 85
+    },
+    {
+      "type": "season.gate",
+      "x": 27,
+      "y": 18,
+      "id": "ef-conduits-vent-1",
+      "mode": "preserve",
+      "kind": "molten_vent",
+      "width": 2,
+      "height": 3
+    },
+    {
+      "type": "hazard.vent",
+      "x": 16,
+      "y": 18,
+      "height": 3,
+      "cycleMs": 2700,
+      "phase": 0
+    },
+    {
+      "type": "hazard.vent",
+      "x": 31,
+      "y": 18,
+      "height": 3,
+      "cycleMs": 2700,
+      "phase": 1200
+    },
+    {
+      "type": "lever",
+      "x": 39,
+      "y": 4,
+      "gateId": "conduit-lift-gate"
+    },
+    {
+      "type": "gate",
+      "x": 50,
+      "y": 7,
+      "gateId": "conduit-lift-gate",
+      "style": "forge"
+    },
+    {
+      "type": "quest.node",
+      "x": 17,
+      "y": 4,
+      "id": "ef-conduit-2",
+      "questId": "forge_conduits",
+      "stepId": "conduit_2",
+      "label": "Stabilize West Pressure Conduit",
+      "requiresMode": "preserve"
+    },
+    {
+      "type": "quest.node",
+      "x": 49,
+      "y": 13,
+      "id": "ef-conduit-3",
+      "questId": "forge_conduits",
+      "stepId": "conduit_3",
+      "label": "Rekindle Lift Turbine Conduit",
+      "requiresMode": "kindle"
+    },
+    {
+      "type": "pickup.item",
+      "x": 8,
+      "y": 7,
+      "id": "bf-ef-conduits",
+      "itemId": "bell_fragment",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 28,
+      "y": 13,
+      "id": "vial-ef-conduits",
+      "itemId": "warmth_vial",
+      "amount": 1
+    },
+    {
+      "type": "coin",
+      "x": 15,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 19,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 37,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 41,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 20,
+      "y": 15
+    },
+    {
+      "type": "coin",
+      "x": 42,
+      "y": 15
+    },
+    {
+      "type": "enemy.gearbound",
+      "x": 24,
+      "y": 18
+    },
+    {
+      "type": "enemy.furnace_brute",
+      "x": 36,
+      "y": 18
+    },
+    {
+      "type": "enemy.drone",
+      "x": 26,
+      "y": 9
+    },
+    {
+      "type": "enemy.drone",
+      "x": 44,
+      "y": 9
+    },
+    {
+      "type": "goal",
+      "x": 55,
+      "y": 18
+    },
+    {
+      "type": "rope",
+      "x": 17,
+      "y": 4,
+      "height": 14
+    },
+    {
+      "type": "rope",
+      "x": 39,
+      "y": 4,
+      "height": 14
+    }
+  ]
+}

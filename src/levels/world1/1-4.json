@@ -1,0 +1,368 @@
+{
+  "id": "1-4",
+  "world": 1,
+  "chapterId": "1-4",
+  "isSubRoom": false,
+  "name": "Ember Forge",
+  "subtitle": "Act IV — The Cost of Repair",
+  "theme": "forge",
+  "musicTrack": "forge",
+  "playerStart": {
+    "x": 3,
+    "y": 13
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 3,
+      "y": 13
+    },
+    "default": {
+      "x": 3,
+      "y": 13
+    },
+    "from_crystal": {
+      "x": 3,
+      "y": 13
+    },
+    "from_workshop": {
+      "x": 31,
+      "y": 13
+    },
+    "from_conduits": {
+      "x": 59,
+      "y": 13
+    },
+    "from_citadel": {
+      "x": 97,
+      "y": 13
+    },
+    "hearth": {
+      "x": 70,
+      "y": 13
+    }
+  },
+  "exits": [
+    {
+      "id": "door-1-4-to-1-3",
+      "targetRoomId": "1-3",
+      "targetSpawnId": "from_forge",
+      "label": "Crystal Depths",
+      "direction": "left"
+    },
+    {
+      "id": "door-1-4-to-workshop",
+      "targetRoomId": "ef-workshop",
+      "targetSpawnId": "from_hub",
+      "label": "Ivor's Workshop",
+      "direction": "up"
+    },
+    {
+      "id": "door-1-4-to-conduits",
+      "targetRoomId": "ef-conduits",
+      "targetSpawnId": "from_hub",
+      "label": "Conduit Pressure Hall",
+      "direction": "down"
+    },
+    {
+      "id": "door-1-4-to-1-5",
+      "targetRoomId": "1-5",
+      "targetSpawnId": "from_forge",
+      "label": "Sky Citadel Lift",
+      "direction": "right",
+      "requires": {
+        "items": [
+          "forge_key"
+        ]
+      }
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Use Preserve (T) to stabilize molten vents! Strike Ancient Levers (J/E) and visit Ivor's Workshop to upgrade your blade.",
+  "map": [
+    "........................................................................................................",
+    "........................................................................................................",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#............................................=======...................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#...........=========.............==========..................=======.......=======...======...........#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#...............^^......................^^.S...........................................................#",
+    "#########################.....#######################.....##############################################",
+    "#########################.....#######################.....##############################################",
+    "#########################.....#######################.....##############################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "fireVent",
+      "x": 34,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "fireVent",
+      "x": 46,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "fireVent",
+      "x": 63,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "hearth",
+      "x": 10,
+      "y": 14
+    },
+    {
+      "type": "npc.ivor",
+      "x": 7,
+      "y": 14,
+      "name": "Ivor the Mechanist",
+      "lines": [
+        "People blame the cold. Fools. The cold came after the wound — a wound I helped open.",
+        "Repair the Three Conduits across my Workshop and the Pressure Hall to power the Citadel Lift.",
+        "Visit me inside the Workshop to temper your Resonance Blade!"
+      ]
+    },
+    {
+      "type": "npc.brann",
+      "x": 12,
+      "y": 14,
+      "name": "Brann the Ember Merchant",
+      "lines": [
+        "Brought fresh wares down to the Crucible! My stock expands as you claim each Sigil.",
+        "Press E to gear up before the Forge Warden."
+      ]
+    },
+    {
+      "type": "room.door",
+      "x": 2,
+      "y": 14,
+      "doorId": "door-1-4-to-1-3",
+      "targetRoomId": "1-3",
+      "targetSpawnId": "from_forge",
+      "label": "Crystal Depths",
+      "direction": "left"
+    },
+    {
+      "type": "room.door",
+      "x": 31,
+      "y": 14,
+      "doorId": "door-1-4-to-workshop",
+      "targetRoomId": "ef-workshop",
+      "targetSpawnId": "from_hub",
+      "label": "Ivor's Workshop",
+      "direction": "up"
+    },
+    {
+      "type": "room.door",
+      "x": 59,
+      "y": 14,
+      "doorId": "door-1-4-to-conduits",
+      "targetRoomId": "ef-conduits",
+      "targetSpawnId": "from_hub",
+      "label": "Conduit Pressure Hall",
+      "direction": "down"
+    },
+    {
+      "type": "room.door",
+      "x": 97,
+      "y": 14,
+      "doorId": "door-1-4-to-1-5",
+      "targetRoomId": "1-5",
+      "targetSpawnId": "from_forge",
+      "label": "Sky Citadel Lift",
+      "direction": "right",
+      "requires": {
+        "items": [
+          "forge_key"
+        ]
+      }
+    },
+    {
+      "type": "lever",
+      "x": 16,
+      "y": 10,
+      "gateId": "forge-gate-1"
+    },
+    {
+      "type": "gate",
+      "x": 22,
+      "y": 14,
+      "gateId": "forge-gate-1",
+      "style": "forge"
+    },
+    {
+      "type": "platform.moving",
+      "x": 25,
+      "y": 13,
+      "dx": 4,
+      "dy": 0,
+      "speed": 90
+    },
+    {
+      "type": "platform.moving",
+      "x": 53,
+      "y": 13,
+      "dx": 4,
+      "dy": -2,
+      "speed": 95
+    },
+    {
+      "type": "season.gate",
+      "x": 39,
+      "y": 14,
+      "id": "ef-molten-vent-1",
+      "mode": "preserve",
+      "kind": "molten_vent",
+      "width": 2,
+      "height": 3
+    },
+    {
+      "type": "hazard.vent",
+      "x": 34,
+      "y": 14,
+      "height": 3,
+      "cycleMs": 2600,
+      "phase": 0
+    },
+    {
+      "type": "hazard.vent",
+      "x": 46,
+      "y": 14,
+      "height": 3,
+      "cycleMs": 2600,
+      "phase": 1100
+    },
+    {
+      "type": "hazard.vent",
+      "x": 63,
+      "y": 14,
+      "height": 3,
+      "cycleMs": 2800,
+      "phase": 600
+    },
+    {
+      "type": "relic",
+      "x": 48,
+      "y": 7,
+      "id": "forge-key",
+      "name": "Ancient Forge Key",
+      "kind": "sigil",
+      "icon": "forgeKey",
+      "lore": "Forged to tune the Season Engine's pressure valves."
+    },
+    {
+      "type": "pickup.item",
+      "x": 65,
+      "y": 10,
+      "id": "vial-forge-main",
+      "itemId": "warmth_vial",
+      "amount": 1
+    },
+    {
+      "type": "coin",
+      "x": 13,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 19,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 27,
+      "y": 11
+    },
+    {
+      "type": "coin",
+      "x": 36,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 39,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 55,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 78,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 80,
+      "y": 10
+    },
+    {
+      "type": "enemy.gearbound",
+      "x": 15,
+      "y": 14
+    },
+    {
+      "type": "enemy.drone",
+      "x": 27,
+      "y": 9
+    },
+    {
+      "type": "enemy.furnace_brute",
+      "x": 37,
+      "y": 14
+    },
+    {
+      "type": "enemy.drone",
+      "x": 49,
+      "y": 10
+    },
+    {
+      "type": "enemy.gearbound",
+      "x": 61,
+      "y": 14
+    },
+    {
+      "type": "checkpoint",
+      "x": 70,
+      "y": 14,
+      "label": "Crucible Hearth"
+    },
+    {
+      "type": "boss.forge",
+      "x": 84,
+      "y": 14,
+      "gateId": "forge-boss-gate"
+    },
+    {
+      "type": "gate",
+      "x": 94,
+      "y": 14,
+      "gateId": "forge-boss-gate",
+      "style": "forge"
+    },
+    {
+      "type": "goal",
+      "x": 100,
+      "y": 14
+    }
+  ]
+}

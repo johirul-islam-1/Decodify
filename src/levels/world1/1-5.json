@@ -1,0 +1,312 @@
+{
+  "id": "1-5",
+  "world": 1,
+  "chapterId": "1-5",
+  "isSubRoom": false,
+  "name": "Sky Citadel",
+  "subtitle": "Act V — Winter Was the Lock",
+  "theme": "citadel",
+  "musicTrack": "citadel",
+  "playerStart": {
+    "x": 3,
+    "y": 13
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 3,
+      "y": 13
+    },
+    "default": {
+      "x": 3,
+      "y": 13
+    },
+    "from_forge": {
+      "x": 3,
+      "y": 13
+    },
+    "from_observatory": {
+      "x": 49,
+      "y": 12
+    },
+    "from_engine": {
+      "x": 96,
+      "y": 13
+    },
+    "hearth": {
+      "x": 66,
+      "y": 13
+    }
+  },
+  "exits": [
+    {
+      "id": "door-1-5-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_citadel",
+      "label": "Ember Forge Lift",
+      "direction": "left"
+    },
+    {
+      "id": "door-1-5-to-observatory",
+      "targetRoomId": "sc-observatory",
+      "targetSpawnId": "from_hub",
+      "label": "Starlight Observatory",
+      "direction": "up"
+    },
+    {
+      "id": "door-1-5-to-engine",
+      "targetRoomId": "sc-engine",
+      "targetSpawnId": "from_citadel",
+      "label": "Heart of the Season Engine",
+      "direction": "right",
+      "requires": {
+        "bosses": [
+          "pale_keeper"
+        ]
+      }
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Ride Aurora Wind Updrafts! Visit the Starlight Observatory for the final memory, then face The Pale Keeper.",
+  "map": [
+    "........................................................................................................",
+    "........................................................................................................",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#......................................................................................................#",
+    "#..........................======......................................................................#",
+    "#.............................................=======..................................................#",
+    "#..........======......................................................=======.....=======.............#",
+    "#.......................############...................................................................#",
+    "#.......................############.........^^........................................................#",
+    "#.......................############......###############..............................................#",
+    "###################.......................###############.....##########################################",
+    "###################.......................###############.....##########################################",
+    "###################.......................###############.....##########################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "engineRing",
+      "x": 5,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "engineRing",
+      "x": 66,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "engineAltar",
+      "x": 98,
+      "y": 14
+    },
+    {
+      "type": "npc.echo",
+      "x": 9,
+      "y": 14,
+      "name": "The Echo",
+      "lines": [
+        "Here stands the Season Engine — and its final warden.",
+        "The Pale Keeper did not curse Elarune. He froze it to buy us time.",
+        "Step gently, Ember Keeper. Truth awaits inside the Engine chamber."
+      ]
+    },
+    {
+      "type": "npc.pale_keeper",
+      "x": 71,
+      "y": 14,
+      "name": "The Pale Keeper",
+      "lines": [
+        "You believe I ended the seasons. You have not seen what sleeps beneath them.",
+        "If you insist on touching the Engine, prove your flame can bear restraint."
+      ]
+    },
+    {
+      "type": "room.door",
+      "x": 2,
+      "y": 14,
+      "doorId": "door-1-5-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_citadel",
+      "label": "Ember Forge Lift",
+      "direction": "left"
+    },
+    {
+      "type": "room.door",
+      "x": 49,
+      "y": 13,
+      "doorId": "door-1-5-to-observatory",
+      "targetRoomId": "sc-observatory",
+      "targetSpawnId": "from_hub",
+      "label": "Starlight Observatory",
+      "direction": "up"
+    },
+    {
+      "type": "room.door",
+      "x": 96,
+      "y": 14,
+      "doorId": "door-1-5-to-engine",
+      "targetRoomId": "sc-engine",
+      "targetSpawnId": "from_citadel",
+      "label": "Heart of the Season Engine",
+      "direction": "right",
+      "requires": {
+        "bosses": [
+          "pale_keeper"
+        ]
+      }
+    },
+    {
+      "type": "wind",
+      "x": 21,
+      "y": 15,
+      "width": 3,
+      "height": 8
+    },
+    {
+      "type": "wind",
+      "x": 39,
+      "y": 15,
+      "width": 3,
+      "height": 7
+    },
+    {
+      "type": "wind",
+      "x": 59,
+      "y": 16,
+      "width": 3,
+      "height": 7
+    },
+    {
+      "type": "relic",
+      "x": 29,
+      "y": 8,
+      "id": "citadel-seal",
+      "name": "Citadel Seal Fragment",
+      "kind": "sigil",
+      "icon": "citadelSeal",
+      "lore": "Inscribed: 'Winter was the lock. The Engine was the door.'"
+    },
+    {
+      "type": "pickup.item",
+      "x": 49,
+      "y": 9,
+      "id": "vial-citadel-bridge",
+      "itemId": "warmth_vial",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 63,
+      "y": 14,
+      "id": "tonic-citadel-hearth",
+      "itemId": "ember_tonic",
+      "amount": 1
+    },
+    {
+      "type": "coin",
+      "x": 13,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 15,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 21,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 21,
+      "y": 12
+    },
+    {
+      "type": "coin",
+      "x": 38,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 59,
+      "y": 11
+    },
+    {
+      "type": "coin",
+      "x": 74,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 86,
+      "y": 10
+    },
+    {
+      "type": "enemy.shard_harrier",
+      "x": 16,
+      "y": 9
+    },
+    {
+      "type": "enemy.citadel_sentry",
+      "x": 31,
+      "y": 11
+    },
+    {
+      "type": "enemy.shard_harrier",
+      "x": 52,
+      "y": 8
+    },
+    {
+      "type": "enemy.oathbound_knight",
+      "x": 54,
+      "y": 13
+    },
+    {
+      "type": "checkpoint",
+      "x": 66,
+      "y": 14,
+      "label": "Observatory Hearth"
+    },
+    {
+      "type": "boss.pale",
+      "x": 83,
+      "y": 14,
+      "gateId": "citadel-seal-gate"
+    },
+    {
+      "type": "gate",
+      "x": 93,
+      "y": 14,
+      "gateId": "citadel-seal-gate",
+      "style": "citadel"
+    },
+    {
+      "type": "relic",
+      "x": 95,
+      "y": 13,
+      "id": "heart-crystal",
+      "name": "Keeper's Oath Seal",
+      "kind": "sigil",
+      "icon": "heartCrystal",
+      "lore": "You kindle only a measured ember — snow softens, yet the ancient seal holds."
+    },
+    {
+      "type": "goal",
+      "x": 100,
+      "y": 14
+    }
+  ]
+}

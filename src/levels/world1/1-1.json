@@ -1,157 +1,412 @@
 {
   "id": "1-1",
   "world": 1,
-  "name": "First Steps",
-  "theme": "meadow",
+  "chapterId": "1-1",
+  "isSubRoom": false,
+  "name": "Frostfall Kingdom",
+  "subtitle": "Act I — The Last Ember Awakens",
+  "theme": "frostfall",
+  "musicTrack": "frostfall",
   "playerStart": {
-    "x": 2,
+    "x": 3,
     "y": 13
   },
+  "spawnPoints": {
+    "start": {
+      "x": 3,
+      "y": 13
+    },
+    "default": {
+      "x": 3,
+      "y": 13
+    },
+    "from_tower": {
+      "x": 34,
+      "y": 13
+    },
+    "from_crypt": {
+      "x": 52,
+      "y": 13
+    },
+    "from_forge_lift": {
+      "x": 17,
+      "y": 13
+    },
+    "from_whisperwood": {
+      "x": 92,
+      "y": 13
+    },
+    "hearth": {
+      "x": 65,
+      "y": 13
+    }
+  },
+  "exits": [
+    {
+      "id": "door-1-1-to-tower",
+      "targetRoomId": "ff-tower",
+      "targetSpawnId": "from_hub",
+      "label": "Bell Tower",
+      "direction": "up"
+    },
+    {
+      "id": "door-1-1-to-crypt",
+      "targetRoomId": "ff-crypt",
+      "targetSpawnId": "from_hub",
+      "label": "Sealed Crypt",
+      "direction": "down",
+      "requires": {
+        "abilities": [
+          "dashCore"
+        ]
+      }
+    },
+    {
+      "id": "door-1-1-to-forge",
+      "targetRoomId": "ef-conduits",
+      "targetSpawnId": "from_frostfall",
+      "label": "Repaired Forge Lift",
+      "direction": "down",
+      "requires": {
+        "flags": [
+          "forge_lift_repaired"
+        ]
+      }
+    },
+    {
+      "id": "door-1-1-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_frostfall",
+      "label": "Whisperwood Gate",
+      "direction": "right",
+      "requires": {
+        "items": [
+          "frost_sigil"
+        ]
+      }
+    }
+  ],
   "legend": {
     "#": "solid",
     "=": "oneway",
     "^": "spike",
     "S": "spring"
   },
-  "hint": "Move with A / D or the arrow keys. Jump with Space. Land on enemies to stomp them.",
+  "hint": "Move: A/D · Jump: Space · Slash: J/X · Dash: Shift · Toggle Kindle/Preserve: T · Interact: E · Map: M",
   "map": [
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "................................................................",
-    "..........................=====.................................",
-    ".......................................................##.......",
-    "...............................^^.................S....##.......",
-    "####################....################....####################",
-    "####################....################....####################"
+    "....................................................................................................",
+    "....................................................................................................",
+    "....................................................................................................",
+    "#..................................................................................................#",
+    "#..................................................................................................#",
+    "#..................................................................................................#",
+    "#..................................................................................................#",
+    "#..................................................................................................#",
+    "#...................=======............=======.....................................................#",
+    "#......................................#######.....................................................#",
+    "#...................................................=======........................................#",
+    "#.........========........=======...===.....=====........................======....======..........#",
+    "#..................................................................................................#",
+    "#..................................................................................................#",
+    "#.........................^^.......................................................................#",
+    "##############################################....##################################################",
+    "##############################################....##################################################",
+    "##############################################....##################################################"
   ],
   "objects": [
     {
-      "type": "coin",
-      "x": 4,
+      "type": "prop",
+      "prop": "snowPine",
+      "x": 2,
       "y": 14
     },
     {
-      "type": "coin",
+      "type": "prop",
+      "prop": "lampSnow",
       "x": 6,
       "y": 14
     },
     {
-      "type": "coin",
-      "x": 8,
+      "type": "prop",
+      "prop": "hearth",
+      "x": 10,
       "y": 14
     },
     {
-      "type": "coin",
+      "type": "prop",
+      "prop": "lampSnow",
       "x": 20,
       "y": 14
     },
     {
-      "type": "coin",
-      "x": 21,
+      "type": "prop",
+      "prop": "frostPillar",
+      "x": 32,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "snowPine",
+      "x": 61,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "lampSnow",
+      "x": 63,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "frostPillar",
+      "x": 68,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "frostPillar",
+      "x": 89,
+      "y": 14
+    },
+    {
+      "type": "npc.sella",
+      "x": 8,
+      "y": 14,
+      "name": "Sella the Snowkeeper",
+      "lines": [
+        "Your lantern still burns... then the old warmth is not gone.",
+        "Press T to toggle Kindle and Preserve. Climb the Bell Tower before facing the Frost Warden.",
+        "Carry your ember gently, Kio — Frostfall remembers what came before the snow."
+      ]
+    },
+    {
+      "type": "npc.brann",
+      "x": 13,
+      "y": 14,
+      "name": "Brann the Ember Merchant",
+      "lines": [
+        "Ember Crowns spend well in cold weather! Press E to browse my wares.",
+        "Warmth Vials, Ember Tonics, and Ember Seeds — everything a lantern-bearer needs."
+      ]
+    },
+    {
+      "type": "npc.tavi",
+      "x": 22,
+      "y": 14,
+      "name": "Tavi the Cartographer",
+      "lines": [
+        "Mapping Elarune's buried roads one lantern-step at a time! Press E for regional maps.",
+        "Press M or Tab to inspect every connected chamber you discover."
+      ]
+    },
+    {
+      "type": "room.door",
+      "x": 17,
+      "y": 14,
+      "doorId": "door-1-1-to-forge",
+      "targetRoomId": "ef-conduits",
+      "targetSpawnId": "from_frostfall",
+      "label": "Repaired Forge Lift",
+      "direction": "down",
+      "requires": {
+        "flags": [
+          "forge_lift_repaired"
+        ]
+      }
+    },
+    {
+      "type": "room.door",
+      "x": 34,
+      "y": 14,
+      "doorId": "door-1-1-to-tower",
+      "targetRoomId": "ff-tower",
+      "targetSpawnId": "from_hub",
+      "label": "Bell Tower",
+      "direction": "up"
+    },
+    {
+      "type": "room.door",
+      "x": 52,
+      "y": 14,
+      "doorId": "door-1-1-to-crypt",
+      "targetRoomId": "ff-crypt",
+      "targetSpawnId": "from_hub",
+      "label": "Sealed Crypt",
+      "direction": "down",
+      "requires": {
+        "abilities": [
+          "dashCore"
+        ]
+      }
+    },
+    {
+      "type": "room.door",
+      "x": 93,
+      "y": 14,
+      "doorId": "door-1-1-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_frostfall",
+      "label": "Whisperwood Gate",
+      "direction": "right",
+      "requires": {
+        "items": [
+          "frost_sigil"
+        ]
+      }
+    },
+    {
+      "type": "season.gate",
+      "x": 40,
+      "y": 14,
+      "id": "ff-ice-gate",
+      "mode": "kindle",
+      "kind": "ice_barrier",
+      "width": 1,
+      "height": 4
+    },
+    {
+      "type": "season.stream",
+      "x": 47,
+      "y": 15,
+      "id": "ff-stream-1",
+      "width": 4,
+      "height": 1
+    },
+    {
+      "type": "icewall",
+      "x": 55,
       "y": 14
     },
     {
       "type": "coin",
-      "x": 22,
-      "y": 14
+      "x": 12,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 14,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 21,
+      "y": 7
     },
     {
       "type": "coin",
       "x": 23,
-      "y": 14
+      "y": 7
     },
     {
       "type": "coin",
-      "x": 26,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 27,
-      "y": 11
+      "x": 25,
+      "y": 7
     },
     {
       "type": "coin",
       "x": 28,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 29,
-      "y": 11
+      "y": 10
     },
     {
       "type": "coin",
       "x": 30,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 40,
-      "y": 14
-    },
-    {
-      "type": "coin",
-      "x": 41,
-      "y": 14
+      "y": 10
     },
     {
       "type": "coin",
       "x": 42,
-      "y": 14
+      "y": 7
     },
     {
       "type": "coin",
+      "x": 44,
+      "y": 7
+    },
+    {
+      "type": "coin",
+      "x": 54,
+      "y": 9
+    },
+    {
+      "type": "coin",
+      "x": 56,
+      "y": 9
+    },
+    {
+      "type": "coin",
+      "x": 75,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 85,
+      "y": 10
+    },
+    {
+      "type": "pickup.item",
+      "x": 16,
+      "y": 10,
+      "id": "vial-frostfall-roof",
+      "itemId": "warmth_vial",
+      "amount": 1
+    },
+    {
+      "type": "relic",
       "x": 43,
+      "y": 13,
+      "id": "echo-frostfall",
+      "name": "Frostfall Echo Relic",
+      "kind": "echo",
+      "icon": "echoRelic",
+      "lore": "Before the Long Winter, bells rang here for the turning of spring."
+    },
+    {
+      "type": "pickup.item",
+      "x": 57,
+      "y": 9,
+      "id": "tonic-frostfall-bridge",
+      "itemId": "ember_tonic",
+      "amount": 1
+    },
+    {
+      "type": "enemy.frostling",
+      "x": 29,
       "y": 14
     },
     {
-      "type": "coin",
-      "x": 49,
-      "y": 11
+      "type": "enemy.wisp",
+      "x": 44,
+      "y": 7
     },
     {
-      "type": "coin",
-      "x": 50,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 51,
-      "y": 11
-    },
-    {
-      "type": "coin",
-      "x": 52,
-      "y": 11
-    },
-    {
-      "type": "enemy.walker",
-      "x": 12,
+      "type": "enemy.stalker",
+      "x": 58,
       "y": 14
     },
     {
-      "type": "enemy.walker",
-      "x": 28,
+      "type": "checkpoint",
+      "x": 65,
+      "y": 14,
+      "label": "Frostfall Hearth"
+    },
+    {
+      "type": "boss.frost",
+      "x": 81,
       "y": 14
     },
     {
-      "type": "enemy.walker",
-      "x": 47,
-      "y": 14
+      "type": "relic",
+      "x": 90,
+      "y": 13,
+      "id": "sigil-frost",
+      "name": "Frost Sigil",
+      "kind": "sigil",
+      "icon": "sigilFrost",
+      "lore": "An ancient winter seal that unlocks the descent to Whisperwood."
     },
     {
       "type": "goal",
-      "x": 61,
+      "x": 96,
       "y": 14
     }
   ]

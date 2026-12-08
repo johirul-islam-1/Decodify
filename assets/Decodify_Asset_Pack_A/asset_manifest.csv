@@ -1,0 +1,11 @@
+path,format,dimensions,color_mode,has_alpha,description
+01_Characters/Hero/kio_s_ember_lantern_sprite_atlas.png,PNG,1448x1086,RGBA,Yes,Kio hero animation atlas
+01_Characters/NPCs/winter_guardians_npc_sprite_atlas.png,PNG,1448x1086,RGBA,Yes,"NPC atlas: Sella, Ivor, Echo, Root-Mother Aerin"
+02_Enemies/fantasy_enemy_sprite_atlas.png,PNG,1448x1086,RGBA,Yes,Six enemy families sprite atlas
+03_Bosses/pixel_art_boss_atlas_spritesheet.png,PNG,1448x1086,RGBA,Yes,Five boss designs sprite atlas
+04_UI_and_VFX/decodify_pixel_art_asset_atlas.png,PNG,1448x1086,RGBA,Yes,"Items, UI components, and visual effects atlas"
+05_Tilesets/Frostfall_and_Whisperwood/frostfall_and_whisperwood_tileset_atlas.png,PNG,1448x1086,RGBA,Yes,Frostfall Kingdom and Whisperwood tileset atlas
+05_Tilesets/Crystal_Depths_Ember_Forge_Sky_Citadel/decodify_three_biome_pixel_atlas.png,PNG,1448x1086,RGBA,Yes,"Crystal Depths, Ember Forge, and Sky Citadel tileset atlas"
+06_Parallax_Backgrounds/Frostfall_and_Whisperwood/frostfall_and_whisperwood_parallax_atlas.png,PNG,1672x941,RGBA,Yes,Frostfall Kingdom and Whisperwood parallax layers
+06_Parallax_Backgrounds/Crystal_Depths_and_Ember_Forge/crystal_depths_and_ember_forge_atlas.png,PNG,1672x941,RGBA,Yes,Crystal Depths and Ember Forge parallax layers
+06_Parallax_Backgrounds/Sky_Citadel_and_Title/pixel_fantasy_parallax_atlas.png,PNG,1672x941,RGBA,Yes,Sky Citadel and title/menu parallax layers

@@ -1,0 +1,237 @@
+{
+  "id": "ww-canopy",
+  "world": 1,
+  "chapterId": "1-2",
+  "isSubRoom": true,
+  "name": "Whisperwood Canopy Heights",
+  "subtitle": "Sun-Frosted Boughs & Ancient Short-Route",
+  "theme": "whisperwood",
+  "musicTrack": "whisperwood",
+  "playerStart": {
+    "x": 4,
+    "y": 20
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 20
+    },
+    "default": {
+      "x": 4,
+      "y": 20
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 20
+    },
+    "from_tower": {
+      "x": 54,
+      "y": 6
+    }
+  },
+  "exits": [
+    {
+      "id": "door-canopy-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_canopy",
+      "label": "Whisperwood Grove",
+      "direction": "down"
+    },
+    {
+      "id": "door-canopy-to-tower",
+      "targetRoomId": "ff-tower",
+      "targetSpawnId": "from_whisperwood",
+      "label": "Frostfall Bell Tower (Shortcut)",
+      "direction": "right",
+      "requires": {
+        "abilities": [
+          "wallJump"
+        ]
+      }
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Ascend the canopy boughs to awaken the Canopy Living Root. Wall-jump the eastern trunk to reach Frostfall!",
+  "map": [
+    "..........................................................",
+    "..........................................................",
+    "#........................................................#",
+    "#........................................................#",
+    "#........................................................#",
+    "#........=======...........========......................#",
+    "#........................................................#",
+    "#...................===........................#....#....#",
+    "#..............................................#....######",
+    "#....========..................========........#....#....#",
+    "#..............................................#....#....#",
+    "#..............======..........................#....#....#",
+    "#....................................=======...#....#....#",
+    "#.........................======...............#....#....#",
+    "#.......======.................................#....#....#",
+    "#..................................=======..........#....#",
+    "#.................=======...........................#....#",
+    "#.....=======....................======..................#",
+    "#........................................................#",
+    "#..........................S.............................#",
+    "#...............^^.....................^^................#",
+    "##########################################################",
+    "##########################################################",
+    "##########################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "treeArch",
+      "x": 6,
+      "y": 20
+    },
+    {
+      "type": "prop",
+      "prop": "glowShroom",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "type": "prop",
+      "prop": "lampWood",
+      "x": 34,
+      "y": 20
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 20,
+      "doorId": "door-canopy-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_canopy",
+      "label": "Whisperwood Grove",
+      "direction": "down"
+    },
+    {
+      "type": "room.door",
+      "x": 54,
+      "y": 7,
+      "doorId": "door-canopy-to-tower",
+      "targetRoomId": "ff-tower",
+      "targetSpawnId": "from_whisperwood",
+      "label": "Frostfall Bell Tower (Shortcut)",
+      "direction": "right",
+      "requires": {
+        "abilities": [
+          "wallJump"
+        ]
+      }
+    },
+    {
+      "type": "platform.moving",
+      "x": 37,
+      "y": 9,
+      "dx": 5,
+      "dy": 0,
+      "speed": 90
+    },
+    {
+      "type": "quest.node",
+      "x": 31,
+      "y": 4,
+      "id": "ww-root-2",
+      "questId": "whisperwood_roots",
+      "stepId": "root_2",
+      "label": "Awaken Canopy Living Root",
+      "requiresMode": "kindle"
+    },
+    {
+      "type": "pickup.item",
+      "x": 11,
+      "y": 4,
+      "id": "bf-ww-canopy",
+      "itemId": "bell_fragment",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 8,
+      "y": 8,
+      "id": "seed-root-grip",
+      "itemId": "root_grip",
+      "amount": 1
+    },
+    {
+      "type": "coin",
+      "x": 19,
+      "y": 15
+    },
+    {
+      "type": "coin",
+      "x": 21,
+      "y": 15
+    },
+    {
+      "type": "coin",
+      "x": 28,
+      "y": 12
+    },
+    {
+      "type": "coin",
+      "x": 30,
+      "y": 12
+    },
+    {
+      "type": "coin",
+      "x": 16,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 18,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 33,
+      "y": 8
+    },
+    {
+      "type": "enemy.briarthorn",
+      "x": 25,
+      "y": 20
+    },
+    {
+      "type": "enemy.spore_moth",
+      "x": 23,
+      "y": 9
+    },
+    {
+      "type": "enemy.root_mimic",
+      "x": 44,
+      "y": 20
+    },
+    {
+      "type": "enemy.spore_moth",
+      "x": 37,
+      "y": 14
+    },
+    {
+      "type": "goal",
+      "x": 52,
+      "y": 20
+    },
+    {
+      "type": "rope",
+      "x": 11,
+      "y": 4,
+      "height": 16
+    },
+    {
+      "type": "rope",
+      "x": 31,
+      "y": 4,
+      "height": 16
+    }
+  ]
+}

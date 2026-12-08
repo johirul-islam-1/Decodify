@@ -1,0 +1,29 @@
+
+> decodify-starter@0.1.0 test
+> vitest run tests/unit/finalRelease.test.ts
+
+
+ RUN  v5.1.2 /mnt/data/v3/friend/Decodify
+
+ ❯ tests/unit/finalRelease.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/finalRelease.test.ts [ tests/unit/finalRelease.test.ts ]
+Error: Cannot find package '@/campaign/releaseRules' imported from /mnt/data/v3/friend/Decodify/tests/unit/finalRelease.test.ts
+ ❯ tests/unit/finalRelease.test.ts:3:1
+      1| import { describe, expect, it } from 'vitest';
+      2| import { createDefaultCampaignState } from '@/campaign/CampaignState';
+      3| import { chapterLock, bossApproach, rewardForKill, nextChapterObjectiv…
+       | ^
+      4| describe('final campaign contract', () => {
+      5|   it('requires both the boss and story memory before advancing Frostfa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:52:38
+   Duration  346ms (worker 98%, environment 2%)
+

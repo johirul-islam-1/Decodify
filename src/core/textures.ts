@@ -23,6 +23,8 @@ export const TEX = {
   spike: 'spike',
   platform: 'platform',
   particle: 'particle',
+  glow: 'ember-glow',
+  orb: 'energy-orb',
   tileGrass: 'tile-grass',
   tileDirt: 'tile-dirt',
   tileOneway: 'tile-oneway',
@@ -444,6 +446,23 @@ export function createGameTextures(scene: Phaser.Scene): void {
     circle(ctx, 4, 4, 4);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
+  });
+  makeCanvas(scene, TEX.glow, 160, 160, (ctx) => {
+    const grad = ctx.createRadialGradient(80, 80, 4, 80, 80, 78);
+    grad.addColorStop(0, 'rgba(255, 224, 150, 0.55)');
+    grad.addColorStop(0.35, 'rgba(255, 160, 64, 0.28)');
+    grad.addColorStop(0.7, 'rgba(255, 120, 40, 0.08)');
+    grad.addColorStop(1, 'rgba(255, 110, 30, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 160, 160);
+  });
+  makeCanvas(scene, TEX.orb, 24, 24, (ctx) => {
+    const grad = ctx.createRadialGradient(12, 12, 2, 12, 12, 11);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    grad.addColorStop(0.45, 'rgba(255, 255, 255, 0.85)');
+    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 24, 24);
   });
 
   // Hero and walker are strips, so we slice them into frames manually.

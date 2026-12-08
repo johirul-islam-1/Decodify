@@ -1,0 +1,86 @@
+
+> decodify-starter@0.1.0 check
+> tsx scripts/verify-submission.ts
+
+[PASS] Identity check passed ("Decodify" preserved).
+[PASS] No hardcoded API keys detected in src/.
+
+==> Running: npm run validate
+
+> decodify-starter@0.1.0 validate
+> tsx scripts/validate-levels.ts
+
+✓ src/levels/rooms/cd-archive.json  (cd-archive)
+✓ src/levels/rooms/cd-vault.json  (cd-vault)
+✓ src/levels/rooms/ef-conduits.json  (ef-conduits)
+✓ src/levels/rooms/ef-workshop.json  (ef-workshop)
+✓ src/levels/rooms/ff-crypt.json  (ff-crypt)
+✓ src/levels/rooms/ff-tower.json  (ff-tower)
+✓ src/levels/rooms/sc-engine.json  (sc-engine)
+✓ src/levels/rooms/sc-observatory.json  (sc-observatory)
+✓ src/levels/rooms/ww-canopy.json  (ww-canopy)
+✓ src/levels/rooms/ww-roots.json  (ww-roots)
+✓ src/levels/world1/1-1.json  (1-1)
+✓ src/levels/world1/1-2.json  (1-2)
+✓ src/levels/world1/1-3.json  (1-3)
+✓ src/levels/world1/1-4.json  (1-4)
+✓ src/levels/world1/1-5.json  (1-5)
+
+15 level(s) valid, 0 warning(s).
+
+==> Running: npm run typecheck
+
+> decodify-starter@0.1.0 typecheck
+> tsc --noEmit
+
+
+==> Running: npm run test
+
+> decodify-starter@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /mnt/data/v3/friend/Decodify
+
+ ✓ tests/unit/narrativeV2.test.ts (11 tests) 34ms
+ ✓ tests/unit/campaignV2.test.ts (13 tests) 53ms
+ ✓ tests/unit/combatV2.test.ts (17 tests) 33ms
+ ✓ tests/unit/finalRelease.test.ts (5 tests) 7ms
+ ✓ tests/unit/validateLevel.test.ts (9 tests) 12ms
+ ✓ tests/unit/ropeTraversal.test.ts (3 tests) 8ms
+ ✓ tests/unit/elarune.test.ts (4 tests) 19ms
+ ✓ tests/unit/saveManager.test.ts (8 tests) 14ms
+ ✓ tests/unit/registry.test.ts (4 tests) 12ms
+ ✓ tests/unit/math.test.ts (4 tests) 5ms
+
+ Test Files  10 passed (10)
+      Tests  78 passed (78)
+   Start at  16:24:34
+   Duration  1.15s (transform 37%, import 34%, tests 20%, worker 8%)
+
+    Isolate  10 workers spawned · ~191ms startup each (spawn + environment, per file)
+             at least ~445ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+==> Running: npm run build
+
+> decodify-starter@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 100 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    1.43 kB │ gzip:   0.79 kB
+dist/assets/index-Blqds6Wz.js      2.59 kB │ gzip:   1.25 kB
+dist/assets/main-CSagAucU.js   1,711.01 kB │ gzip: 454.37 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 794ms
+
+[PASS] All submission checks passed.

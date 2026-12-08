@@ -1,0 +1,218 @@
+{
+  "id": "ww-roots",
+  "world": 1,
+  "chapterId": "1-2",
+  "isSubRoom": true,
+  "name": "Living Roots Sanctuary",
+  "subtitle": "Where Winter Held Back the Blight",
+  "theme": "whisperwood",
+  "musicTrack": "whisperwood",
+  "playerStart": {
+    "x": 4,
+    "y": 16
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 16
+    },
+    "default": {
+      "x": 4,
+      "y": 16
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 16
+    }
+  },
+  "exits": [
+    {
+      "id": "door-roots-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_roots",
+      "label": "Whisperwood Grove",
+      "direction": "up"
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Use Preserve (T) to cross the subterranean stream and stabilize the third Living Root; Kindle melts the frost veil!",
+  "map": [
+    "########################################################",
+    "#......................................................#",
+    "#......................................................#",
+    "#......................................................#",
+    "#......................................................#",
+    "#..................========...........========.........#",
+    "#......................................................#",
+    "#......................................................#",
+    "#.........======.............######....................#",
+    "#............................#.........................#",
+    "#....................=====...#..........=======........#",
+    "#....=======.................#.........................#",
+    "#............................##########................#",
+    "#...............=====..................................#",
+    "#.....................................=======..........#",
+    "#.................................S....................#",
+    "#..............^^............................^^........#",
+    "###################....#################################",
+    "###################....#################################",
+    "########################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "glowShroom",
+      "x": 6,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "treeArch",
+      "x": 12,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "lampWood",
+      "x": 28,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "glowShroom",
+      "x": 43,
+      "y": 16
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 16,
+      "doorId": "door-roots-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_roots",
+      "label": "Whisperwood Grove",
+      "direction": "up"
+    },
+    {
+      "type": "season.stream",
+      "x": 20,
+      "y": 17,
+      "id": "ww-roots-stream",
+      "width": 4,
+      "height": 1
+    },
+    {
+      "type": "season.gate",
+      "x": 36,
+      "y": 11,
+      "id": "ww-roots-ice-gate",
+      "mode": "kindle",
+      "kind": "ice_barrier",
+      "width": 1,
+      "height": 3
+    },
+    {
+      "type": "quest.node",
+      "x": 42,
+      "y": 4,
+      "id": "ww-root-3",
+      "questId": "whisperwood_roots",
+      "stepId": "root_3",
+      "label": "Preserve Sanctuary Living Root",
+      "requiresMode": "preserve"
+    },
+    {
+      "type": "memory.trigger",
+      "x": 32,
+      "y": 11,
+      "id": "mem-cs04",
+      "cutsceneId": "CS04",
+      "label": "Frozen Sapling Memory"
+    },
+    {
+      "type": "pickup.item",
+      "x": 22,
+      "y": 4,
+      "id": "hf-ww-roots",
+      "itemId": "heart_fragment",
+      "amount": 1
+    },
+    {
+      "type": "relic",
+      "x": 8,
+      "y": 10,
+      "id": "echo-whisperwood-roots",
+      "name": "Blight-Sealed Seed",
+      "kind": "echo",
+      "icon": "emberSeed",
+      "lore": "Dark threads crept into the taproot; the Pale Keeper froze it to keep it alive."
+    },
+    {
+      "type": "coin",
+      "x": 11,
+      "y": 7
+    },
+    {
+      "type": "coin",
+      "x": 13,
+      "y": 7
+    },
+    {
+      "type": "coin",
+      "x": 20,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 24,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 40,
+      "y": 13
+    },
+    {
+      "type": "coin",
+      "x": 42,
+      "y": 13
+    },
+    {
+      "type": "enemy.root_mimic",
+      "x": 27,
+      "y": 16
+    },
+    {
+      "type": "enemy.briarthorn",
+      "x": 39,
+      "y": 16
+    },
+    {
+      "type": "enemy.spore_moth",
+      "x": 24,
+      "y": 9
+    },
+    {
+      "type": "goal",
+      "x": 51,
+      "y": 16
+    },
+    {
+      "type": "rope",
+      "x": 23,
+      "y": 4,
+      "height": 12
+    },
+    {
+      "type": "rope",
+      "x": 42,
+      "y": 4,
+      "height": 12
+    }
+  ]
+}

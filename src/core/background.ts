@@ -1,48 +1,162 @@
 import Phaser from 'phaser';
 import { DEPTH, GAME } from '@/config/game';
-import type { Theme } from '@/types';
+import { bgKey } from '@/core/packAssets';
+import { TEX } from '@/core/textures';
+import type { BiomeThemeName, Theme } from '@/types';
+
+export interface ParallaxBackdrop {
+  update(camScrollX: number): void;
+  destroy(): void;
+}
 
 /**
- * Cheap parallax backdrop: three layers of shapes at different scroll factors.
- * No textures, no assets. Swap in tile sprites if you want a richer look.
+ * Multi-layer pixel-art parallax backdrop + ambient weather particles
+ * (snowfall, glowing spores, crystal motes, rising embers, aurora dust).
  */
-export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: number): void {
-  scene.cameras.main.setBackgroundColor(theme.sky);
+export function createBackground(
+  scene: Phaser.Scene,
+  theme: Theme,
+  _widthPx: number,
+  overridePrefix?: BiomeThemeName | 'title',
+): ParallaxBackdrop {
+  const cam = scene.cameras.main;
+  cam.setBackgroundColor(theme.sky);
 
-  // Sun / moon, pinned to the camera.
-  const sun = scene.add
-    .graphics()
+  // Rich vertical gradient sky
+  const skyGrad = scene.add.graphics().setScrollFactor(0).setDepth(DEPTH.background);
+  skyGrad.fillGradientStyle(theme.sky, theme.sky, theme.skyBottom, theme.skyBottom, 1);
+  skyGrad.fillRect(0, 0, GAME.WIDTH, GAME.HEIGHT);
+
+  const prefix = overridePrefix ?? theme.bgPrefix;
+  const layers: Array<{ sprite: Phaser.GameObjects.TileSprite; factor: number }> = [];
+
+  // 4 layered parallax strips from Asset Pack A, scaled smoothly to eliminate horizontal seams
+  const isWidePack = prefix === 'citadel' || prefix === 'title';
+  const configs: Array<{
+    layer: 0 | 1 | 2 | 3;
+    factor: number;
+    alpha: number;
+    depth: number;
+    bottomY: number;
+    scaleY: number;
+  }> = isWidePack
+    ? [
+        { layer: 0, factor: 0.06, alpha: 0.96, depth: DEPTH.hills - 12, bottomY: 205, scaleY: 1.9 },
+        { layer: 1, factor: 0.16, alpha: 0.92, depth: DEPTH.hills - 8, bottomY: 395, scaleY: 1.85 },
+        { layer: 2, factor: 0.32, alpha: 0.9, depth: DEPTH.hills - 4, bottomY: 486, scaleY: 1.45 },
+        { layer: 3, factor: 0.52, alpha: 0.78, depth: DEPTH.hills, bottomY: GAME.HEIGHT, scaleY: 1.35 },
+      ]
+    : [
+        { layer: 0, factor: 0.06, alpha: 0.96, depth: DEPTH.hills - 12, bottomY: 248, scaleY: 1.18 },
+        { layer: 1, factor: 0.16, alpha: 0.92, depth: DEPTH.hills - 8, bottomY: 422, scaleY: 1.15 },
+        { layer: 2, factor: 0.32, alpha: 0.9, depth: DEPTH.hills - 4, bottomY: 500, scaleY: 1.05 },
+        { layer: 3, factor: 0.52, alpha: 0.72, depth: DEPTH.hills, bottomY: GAME.HEIGHT, scaleY: 1.0 },
+      ];
+
+  for (const cfg of configs) {
+    const key = bgKey(prefix, cfg.layer);
+    if (!scene.textures.exists(key)) continue;
+    const frame = scene.textures.getFrame(key);
+    const height = frame ? frame.height : 180;
+    const y = cfg.layer === 0 ? 0 : Math.max(0, cfg.bottomY - height * cfg.scaleY);
+    const ts = scene.add
+      .tileSprite(0, y, GAME.WIDTH, height, key)
+      .setOrigin(0, 0)
+      .setScale(1, cfg.scaleY)
+      .setScrollFactor(0)
+      .setDepth(cfg.depth)
+      .setAlpha(cfg.alpha);
+    layers.push({ sprite: ts, factor: cfg.factor });
+  }
+
+  // Subtle dark atmospheric veil so foreground tiles and Kio's Ember Lantern pop
+  const veil = scene.add
+    .rectangle(0, 0, GAME.WIDTH, GAME.HEIGHT, theme.sky, theme.ambientDarkness)
+    .setOrigin(0)
     .setScrollFactor(0)
-    .setDepth(DEPTH.hills - 1);
-  sun.fillStyle(0xffffff, 0.18);
-  sun.fillCircle(GAME.WIDTH - 150, 110, 80);
-  sun.fillStyle(0xffffff, 0.3);
-  sun.fillCircle(GAME.WIDTH - 150, 110, 52);
+    .setDepth(DEPTH.clouds);
 
-  const farWidth = widthPx * 0.25 + GAME.WIDTH;
-  const far = scene.add.graphics().setScrollFactor(0.25).setDepth(DEPTH.hills);
-  far.fillStyle(theme.hillFar, 1);
-  for (let x = -80; x < farWidth + 200; x += 180) {
-    far.fillEllipse(x, GAME.HEIGHT - 6, 340, 220);
+  // Ambient weather particles pinned to the viewport
+  let emitter: Phaser.GameObjects.Particles.ParticleEmitter | undefined;
+  if (scene.textures.exists(TEX.particle)) {
+    const mode = theme.particleMode;
+    const config: Phaser.Types.GameObjects.Particles.ParticleEmitterConfig =
+      mode === 'embers'
+        ? {
+            x: { min: 0, max: GAME.WIDTH },
+            y: GAME.HEIGHT + 10,
+            lifespan: 4200,
+            speedY: { min: -75, max: -28 },
+            speedX: { min: -25, max: 35 },
+            scale: { start: 0.65, end: 0.1 },
+            alpha: { start: 0.85, end: 0 },
+            tint: [0xffb347, 0xff6b35, 0xffe08a],
+            frequency: 110,
+          }
+        : mode === 'spores'
+          ? {
+              x: { min: 0, max: GAME.WIDTH },
+              y: { min: 40, max: GAME.HEIGHT - 20 },
+              lifespan: 5000,
+              speedY: { min: -16, max: 14 },
+              speedX: { min: -18, max: 18 },
+              scale: { start: 0.55, end: 0.1 },
+              alpha: { start: 0.7, end: 0 },
+              tint: [0x9effc8, 0x5ef0d6, 0xfff099],
+              frequency: 160,
+            }
+          : mode === 'crystal'
+            ? {
+                x: { min: 0, max: GAME.WIDTH },
+                y: { min: 20, max: GAME.HEIGHT - 40 },
+                lifespan: 4600,
+                speedY: { min: -22, max: 10 },
+                speedX: { min: -12, max: 12 },
+                scale: { start: 0.5, end: 0 },
+                alpha: { start: 0.75, end: 0 },
+                tint: [0x8ceeff, 0xc39bff, 0xffffff],
+                frequency: 140,
+              }
+            : mode === 'aurora'
+              ? {
+                  x: { min: 0, max: GAME.WIDTH },
+                  y: { min: 0, max: GAME.HEIGHT * 0.7 },
+                  lifespan: 5200,
+                  speedY: { min: 8, max: 26 },
+                  speedX: { min: -22, max: 22 },
+                  scale: { start: 0.55, end: 0 },
+                  alpha: { start: 0.75, end: 0 },
+                  tint: [0xd8f5ff, 0xffe89e, 0x99f6e4],
+                  frequency: 130,
+                }
+              : {
+                  // Frostfall snowfall
+                  x: { min: -40, max: GAME.WIDTH + 40 },
+                  y: -10,
+                  lifespan: 5500,
+                  speedY: { min: 35, max: 85 },
+                  speedX: { min: -38, max: -8 },
+                  scale: { start: 0.55, end: 0.2 },
+                  alpha: { start: 0.85, end: 0.1 },
+                  tint: [0xffffff, 0xc9ecff],
+                  frequency: 65,
+                };
+
+    emitter = scene.add.particles(0, 0, TEX.particle, config);
+    emitter.setScrollFactor(0).setDepth(DEPTH.effects + 2);
   }
 
-  const nearWidth = widthPx * 0.45 + GAME.WIDTH;
-  const near = scene.add
-    .graphics()
-    .setScrollFactor(0.45)
-    .setDepth(DEPTH.hills + 1);
-  near.fillStyle(theme.hillNear, 1);
-  for (let x = 40; x < nearWidth + 200; x += 240) {
-    near.fillEllipse(x, GAME.HEIGHT + 18, 420, 210);
-  }
-
-  const cloudWidth = widthPx * 0.1 + GAME.WIDTH;
-  const clouds = scene.add.graphics().setScrollFactor(0.1).setDepth(DEPTH.clouds);
-  clouds.fillStyle(theme.cloud, 0.75);
-  let seed = 3;
-  for (let x = 0; x < cloudWidth + 300; x += 260) {
-    const y = 70 + ((seed = (seed * 7 + 5) % 11) / 11) * 110;
-    clouds.fillEllipse(x, y, 150, 34);
-    clouds.fillEllipse(x + 50, y - 12, 100, 30);
-  }
+  return {
+    update(camScrollX: number): void {
+      for (const l of layers) {
+        l.sprite.tilePositionX = camScrollX * l.factor;
+      }
+    },
+    destroy(): void {
+      skyGrad.destroy();
+      veil.destroy();
+      layers.forEach((l) => l.sprite.destroy());
+      emitter?.destroy();
+    },
+  };
 }

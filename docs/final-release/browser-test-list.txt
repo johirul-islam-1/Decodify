@@ -1,0 +1,10 @@
+Listing tests:
+  [chromium] › smoke.spec.ts:17:1 › boots with original art and accepts movement input
+  [chromium] › smoke.spec.ts:20:1 › approaching an NPC opens dialogue and freezes world, close restores it
+  [chromium] › smoke.spec.ts:28:1 › boss engages and live HUD health decreases on damage
+  [chromium] › smoke.spec.ts:35:1 › portal cannot finish the chapter without the guardian and memory
+  [chromium] › smoke.spec.ts:38:33 › judge shortcut starts chapter 2
+  [chromium] › smoke.spec.ts:38:33 › judge shortcut starts chapter 3
+  [chromium] › smoke.spec.ts:38:33 › judge shortcut starts chapter 4
+  [chromium] › smoke.spec.ts:38:33 › judge shortcut starts chapter 5
+Total: 8 tests in 1 file

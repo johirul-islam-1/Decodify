@@ -1,0 +1,255 @@
+{
+  "id": "cd-archive",
+  "world": 1,
+  "chapterId": "1-3",
+  "isSubRoom": true,
+  "name": "Archive of Echoes",
+  "subtitle": "Memory Shrines of the Fracture",
+  "theme": "crystal",
+  "musicTrack": "crystal",
+  "playerStart": {
+    "x": 4,
+    "y": 16
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 16
+    },
+    "default": {
+      "x": 4,
+      "y": 16
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 16
+    },
+    "from_vault": {
+      "x": 52,
+      "y": 9
+    }
+  },
+  "exits": [
+    {
+      "id": "door-archive-to-1-3",
+      "targetRoomId": "1-3",
+      "targetSpawnId": "from_archive",
+      "label": "Crystal Depths",
+      "direction": "down"
+    },
+    {
+      "id": "door-archive-to-vault",
+      "targetRoomId": "cd-vault",
+      "targetSpawnId": "from_archive",
+      "label": "Resonance Vault Upper",
+      "direction": "right"
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Decode the two Archive Memory Shrines and step into the Fracture Projection to witness Kio's hidden past!",
+  "map": [
+    "##########################################################",
+    "##########################################################",
+    "#........................................................#",
+    "#........................................................#",
+    "#........................................................#",
+    "#........========................========................#",
+    "#........................................................#",
+    "#........................................................#",
+    "#....................=======.............................#",
+    "#........................................................#",
+    "#....=======...........................###################",
+    "#........................................................#",
+    "#.................=======................................#",
+    "#......................................=======...........#",
+    "#.......======...............======......................#",
+    "#........................................................#",
+    "#.............^^........S...............^^...............#",
+    "##########################################################",
+    "##########################################################",
+    "##########################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "shrineEcho",
+      "x": 6,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "shrineEcho",
+      "x": 28,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "shrineEcho",
+      "x": 46,
+      "y": 16
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 16,
+      "doorId": "door-archive-to-1-3",
+      "targetRoomId": "1-3",
+      "targetSpawnId": "from_archive",
+      "label": "Crystal Depths",
+      "direction": "down"
+    },
+    {
+      "type": "room.door",
+      "x": 54,
+      "y": 9,
+      "doorId": "door-archive-to-vault",
+      "targetRoomId": "cd-vault",
+      "targetSpawnId": "from_archive",
+      "label": "Resonance Vault Upper",
+      "direction": "right"
+    },
+    {
+      "type": "season.gate",
+      "x": 20,
+      "y": 16,
+      "id": "cd-archive-inscriptions",
+      "mode": "kindle",
+      "kind": "inscriptions",
+      "width": 1,
+      "height": 3
+    },
+    {
+      "type": "quest.node",
+      "x": 12,
+      "y": 4,
+      "id": "cd-mem-2",
+      "questId": "crystal_memories",
+      "stepId": "mem_2",
+      "label": "Decode Archive Fracture Shrine",
+      "requiresMode": "kindle"
+    },
+    {
+      "type": "quest.node",
+      "x": 37,
+      "y": 4,
+      "id": "cd-mem-3",
+      "questId": "crystal_memories",
+      "stepId": "mem_3",
+      "label": "Decode Apprentice Lantern Shrine",
+      "requiresMode": "preserve"
+    },
+    {
+      "type": "memory.trigger",
+      "x": 24,
+      "y": 7,
+      "id": "mem-cs06",
+      "cutsceneId": "CS06",
+      "label": "Child-Kio Engine Experiment (Memory)"
+    },
+    {
+      "type": "hazard.beam",
+      "x": 18,
+      "y": 16,
+      "length": 4,
+      "cycleMs": 2800,
+      "phase": 400
+    },
+    {
+      "type": "hazard.beam",
+      "x": 35,
+      "y": 16,
+      "length": 4,
+      "cycleMs": 2600,
+      "phase": 1200
+    },
+    {
+      "type": "pickup.item",
+      "x": 41,
+      "y": 9,
+      "id": "bf-cd-archive",
+      "itemId": "bell_fragment",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 7,
+      "y": 9,
+      "id": "seed-deep-lens",
+      "itemId": "deep_lens",
+      "amount": 1
+    },
+    {
+      "type": "coin",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 35,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 39,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "type": "coin",
+      "x": 42,
+      "y": 12
+    },
+    {
+      "type": "enemy.prism_caster",
+      "x": 15,
+      "y": 10
+    },
+    {
+      "type": "enemy.echo_phantom",
+      "x": 31,
+      "y": 16
+    },
+    {
+      "type": "enemy.sentinel",
+      "x": 44,
+      "y": 16
+    },
+    {
+      "type": "goal",
+      "x": 53,
+      "y": 16
+    },
+    {
+      "type": "rope",
+      "x": 12,
+      "y": 4,
+      "height": 12
+    },
+    {
+      "type": "rope",
+      "x": 37,
+      "y": 4,
+      "height": 12
+    },
+    {
+      "type": "rope",
+      "x": 23,
+      "y": 7,
+      "height": 9
+    }
+  ]
+}

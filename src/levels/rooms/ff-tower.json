@@ -1,0 +1,263 @@
+{
+  "id": "ff-tower",
+  "world": 1,
+  "chapterId": "1-1",
+  "isSubRoom": true,
+  "name": "Frostfall Bell Tower",
+  "subtitle": "Where the Last Bell Fell Silent",
+  "theme": "frostfall",
+  "musicTrack": "frostfall",
+  "playerStart": {
+    "x": 4,
+    "y": 20
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 20
+    },
+    "default": {
+      "x": 4,
+      "y": 20
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 20
+    },
+    "from_whisperwood": {
+      "x": 50,
+      "y": 7
+    }
+  },
+  "exits": [
+    {
+      "id": "door-tower-to-1-1",
+      "targetRoomId": "1-1",
+      "targetSpawnId": "from_tower",
+      "label": "Frostfall Village",
+      "direction": "down"
+    },
+    {
+      "id": "door-tower-to-canopy",
+      "targetRoomId": "ww-canopy",
+      "targetSpawnId": "from_tower",
+      "label": "Whisperwood Canopy (Wall Jump)",
+      "direction": "right",
+      "requires": {
+        "abilities": [
+          "wallJump"
+        ]
+      }
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Toggle T (Kindle/Preserve) to freeze the cascade & thaw the silent bell. Touch the old blade for a memory!",
+  "map": [
+    "########################################################",
+    "#......................................................#",
+    "#......................................................#",
+    "#......................................................#",
+    "#......................................................#",
+    "#....========........======.......========.............#",
+    "#......................................................#",
+    "#.............===..............===.....................#",
+    "#....................######..................###########",
+    "#...........======...#..........======.................#",
+    "#....................#.................................#",
+    "#...======...........#................=======..........#",
+    "#....................########..........................#",
+    "#..........=======..............=======................#",
+    "#......................................................#",
+    "#.....=======...............=======.........======.....#",
+    "#......................................................#",
+    "#............======....====.......======...............#",
+    "#......................................................#",
+    "#.........................======.......................#",
+    "#.................S.................^^.................#",
+    "##################....##################################",
+    "##################....##################################",
+    "########################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "lampSnow",
+      "x": 6,
+      "y": 20
+    },
+    {
+      "type": "prop",
+      "prop": "frostPillar",
+      "x": 15,
+      "y": 20
+    },
+    {
+      "type": "prop",
+      "prop": "frostPillar",
+      "x": 39,
+      "y": 20
+    },
+    {
+      "type": "prop",
+      "prop": "hearth",
+      "x": 26,
+      "y": 11
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 20,
+      "doorId": "door-tower-to-1-1",
+      "targetRoomId": "1-1",
+      "targetSpawnId": "from_tower",
+      "label": "Frostfall Village",
+      "direction": "down"
+    },
+    {
+      "type": "room.door",
+      "x": 52,
+      "y": 7,
+      "doorId": "door-tower-to-canopy",
+      "targetRoomId": "ww-canopy",
+      "targetSpawnId": "from_tower",
+      "label": "Whisperwood Canopy",
+      "direction": "right",
+      "requires": {
+        "abilities": [
+          "wallJump"
+        ]
+      }
+    },
+    {
+      "type": "season.stream",
+      "x": 19,
+      "y": 21,
+      "id": "ff-tower-stream",
+      "width": 4,
+      "height": 1
+    },
+    {
+      "type": "season.gate",
+      "x": 28,
+      "y": 11,
+      "id": "ff-tower-ice-gate",
+      "mode": "kindle",
+      "kind": "ice_barrier",
+      "width": 1,
+      "height": 3
+    },
+    {
+      "type": "quest.node",
+      "x": 37,
+      "y": 4,
+      "id": "ff-bell-clapper",
+      "questId": "frostfall_bell",
+      "stepId": "bell_memory",
+      "label": "Silent Great Bell",
+      "requiresMode": "kindle"
+    },
+    {
+      "type": "memory.trigger",
+      "x": 23,
+      "y": 11,
+      "id": "mem-cs02",
+      "cutsceneId": "CS02",
+      "label": "Warden's Fallen Blade (Memory)"
+    },
+    {
+      "type": "pickup.item",
+      "x": 7,
+      "y": 4,
+      "id": "hf-ff-tower",
+      "itemId": "heart_fragment",
+      "amount": 1
+    },
+    {
+      "type": "relic",
+      "x": 45,
+      "y": 14,
+      "id": "echo-bell-tower",
+      "name": "Bell-Keeper's Chime",
+      "kind": "echo",
+      "icon": "bell",
+      "lore": "The Warden stood at this belfry until the last villager crossed the snow."
+    },
+    {
+      "type": "coin",
+      "x": 13,
+      "y": 16
+    },
+    {
+      "type": "coin",
+      "x": 15,
+      "y": 16
+    },
+    {
+      "type": "coin",
+      "x": 33,
+      "y": 12
+    },
+    {
+      "type": "coin",
+      "x": 35,
+      "y": 12
+    },
+    {
+      "type": "coin",
+      "x": 35,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 39,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "type": "enemy.frostling",
+      "x": 29,
+      "y": 20
+    },
+    {
+      "type": "enemy.wisp",
+      "x": 13,
+      "y": 12
+    },
+    {
+      "type": "enemy.stalker",
+      "x": 44,
+      "y": 20
+    },
+    {
+      "type": "enemy.wisp",
+      "x": 42,
+      "y": 10
+    },
+    {
+      "type": "goal",
+      "x": 51,
+      "y": 20
+    },
+    {
+      "type": "rope",
+      "x": 12,
+      "y": 4,
+      "height": 16
+    },
+    {
+      "type": "rope",
+      "x": 34,
+      "y": 4,
+      "height": 16
+    }
+  ]
+}

@@ -18,22 +18,22 @@ export const TUNING = {
   maxFall: 900,
 
   /** Horizontal acceleration while a direction is held, px/s². */
-  runAccel: 2400,
+  runAccel: 2600,
   /** Deceleration when no direction is held on the ground, px/s². */
-  runDecel: 3000,
+  runDecel: 3400,
   /** Acceleration while airborne, px/s². Lower = floatier control. */
-  airAccel: 1700,
+  airAccel: 1950,
   /** Top running speed, px/s. */
-  maxRun: 265,
+  maxRun: 280,
 
   /** Instant upward speed applied on jump, px/s. Height ≈ v² / (2·gravity). */
-  jumpVelocity: 650,
+  jumpVelocity: 660,
   /** Multiply upward velocity by this when jump is released early. */
   jumpCut: 0.45,
   /** Grace period after leaving a ledge where a jump still works, ms. */
-  coyoteMs: 110,
+  coyoteMs: 120,
   /** How early a jump press is remembered before landing, ms. */
-  jumpBufferMs: 130,
+  jumpBufferMs: 140,
 
   /** Upward speed after stomping an enemy, px/s. */
   stompBounce: 430,

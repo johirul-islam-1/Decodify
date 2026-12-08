@@ -1,0 +1,224 @@
+{
+  "id": "ef-workshop",
+  "world": 1,
+  "chapterId": "1-4",
+  "isSubRoom": true,
+  "name": "Ivor's Forge Workshop",
+  "subtitle": "Blade Tempering & The Bypass Confession",
+  "theme": "forge",
+  "musicTrack": "forge",
+  "playerStart": {
+    "x": 4,
+    "y": 16
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 4,
+      "y": 16
+    },
+    "default": {
+      "x": 4,
+      "y": 16
+    },
+    "from_hub": {
+      "x": 4,
+      "y": 16
+    }
+  },
+  "exits": [
+    {
+      "id": "door-workshop-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_workshop",
+      "label": "Ember Forge Main",
+      "direction": "down"
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Speak with Ivor (E) to upgrade your Resonance Blade! Inspect the blueprints for Ivor's Confession Memory.",
+  "map": [
+    "######################################################",
+    "#....................................................#",
+    "#....................................................#",
+    "#....................................................#",
+    "#....................................................#",
+    "#............========..............========..........#",
+    "#....................................................#",
+    "#....................................................#",
+    "#.....======................======...................#",
+    "#.........................................=======....#",
+    "#.................=======............................#",
+    "#....................................................#",
+    "#..........======...................======...........#",
+    "#....................................................#",
+    "#....................................................#",
+    "#..................................S.................#",
+    "#.....................................^^.............#",
+    "######################################################",
+    "######################################################",
+    "######################################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "hearth",
+      "x": 9,
+      "y": 16
+    },
+    {
+      "type": "prop",
+      "prop": "fireVent",
+      "x": 38,
+      "y": 16
+    },
+    {
+      "type": "room.door",
+      "x": 3,
+      "y": 16,
+      "doorId": "door-workshop-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_workshop",
+      "label": "Ember Forge Main",
+      "direction": "down"
+    },
+    {
+      "type": "npc.ivor",
+      "x": 12,
+      "y": 16,
+      "name": "Ivor the Mechanist",
+      "lines": [
+        "Bring me Ember Crowns and I will forge your Resonance Blade to Level III.",
+        "Those blueprints above hold my greatest failure \u2014 step near them if you want the truth."
+      ]
+    },
+    {
+      "type": "npc.brann",
+      "x": 19,
+      "y": 16,
+      "name": "Brann the Ember Merchant",
+      "lines": [
+        "My finest Ember Seeds and Warmth Vials, warmed straight by Ivor's crucible!",
+        "Press E to trade."
+      ]
+    },
+    {
+      "type": "npc.tavi",
+      "x": 25,
+      "y": 16,
+      "name": "Tavi the Cartographer",
+      "lines": [
+        "I mapped the Conduit Pressure Hall \u2014 repair the lift there and you can return to Frostfall in seconds!",
+        "Press E for the Ember Forge Region Map."
+      ]
+    },
+    {
+      "type": "lever",
+      "x": 21,
+      "y": 9,
+      "gateId": "workshop-annex-gate"
+    },
+    {
+      "type": "gate",
+      "x": 32,
+      "y": 16,
+      "gateId": "workshop-annex-gate",
+      "style": "forge"
+    },
+    {
+      "type": "season.gate",
+      "x": 38,
+      "y": 16,
+      "id": "ef-workshop-vent",
+      "mode": "preserve",
+      "kind": "molten_vent",
+      "width": 2,
+      "height": 3
+    },
+    {
+      "type": "quest.node",
+      "x": 44,
+      "y": 16,
+      "id": "ef-conduit-1",
+      "questId": "forge_conduits",
+      "stepId": "conduit_1",
+      "label": "Repair Workshop Conduit Valve",
+      "requiresMode": "preserve"
+    },
+    {
+      "type": "memory.trigger",
+      "x": 16,
+      "y": 4,
+      "id": "mem-cs08",
+      "cutsceneId": "CS08",
+      "label": "Ivor's Bypass Blueprints (Confession)"
+    },
+    {
+      "type": "pickup.item",
+      "x": 8,
+      "y": 7,
+      "id": "seed-quick-wick",
+      "itemId": "quick_wick",
+      "amount": 1
+    },
+    {
+      "type": "pickup.item",
+      "x": 40,
+      "y": 4,
+      "id": "hf-ef-workshop",
+      "itemId": "heart_fragment",
+      "amount": 1
+    },
+    {
+      "type": "coin",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 18,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 38,
+      "y": 4
+    },
+    {
+      "type": "coin",
+      "x": 42,
+      "y": 4
+    },
+    {
+      "type": "enemy.drone",
+      "x": 41,
+      "y": 11
+    },
+    {
+      "type": "enemy.gearbound",
+      "x": 46,
+      "y": 16
+    },
+    {
+      "type": "goal",
+      "x": 49,
+      "y": 16
+    },
+    {
+      "type": "rope",
+      "x": 16,
+      "y": 4,
+      "height": 12
+    },
+    {
+      "type": "rope",
+      "x": 40,
+      "y": 4,
+      "height": 12
+    }
+  ]
+}

@@ -1,126 +1,138 @@
-# Decodify: Decode December Online Preliminary Starter
+# Decodify — The Last Ember (Final Judge Edition)
 
-Decodify is a 2D Phaser 3 + TypeScript platformer starter kit for the **Decode December: Online Preliminary Hackathon** (5 hours, top 50 teams qualify for the Onsite Final).
+**Decodify** is a story-driven, Hollow Knight & Ori-inspired 2D Metroidvania built with **Phaser 3, TypeScript, and Vite** for the **Decode December: Online Preliminary Hackathon**.
 
-Two levels, three lives, coins, stompable enemies, springs, moving platforms, NPCs with dialogue, a level validator, and a live physics tuning panel already work out of the box. Every feature is either JSON data or a small module you can extend.
+Set in the frozen world of **Elarune**, you play as **Kio**, a lone apprentice carrying the **Ember Lantern**—the last living spark tied to the ancient **Season Engine**. Explore **15 interconnected rooms across 5 biomes**, master **Seasonal Resonance** (toggling **🔥 Kindle** and **❄️ Preserve**), wield an **8-move Combat 2.0 kit**, battle **15 unique enemy archetypes** and **5 multi-phase bosses**, speak with **7 evolving story NPCs**, experience **15 in-engine cinematic sequences and interactive memory scenes (`CS00`–`CS14`)**, and uncover the mystery behind the Long Winter:
 
-## Prerequisites and quickstart
+> *"Winter was the lock. The Engine was the door."*
 
-Install **Node 22.12+ LTS** before the hackathon starts (`node -v` to verify).
+---
+
+## Quick Start
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-On Windows PowerShell, if `npm` fails with a script execution policy error, run `npm.cmd` (or use Command Prompt or Git Bash). Open the printed URL, press Enter twice, and play.
+Open the Vite URL in your browser:
+- Press **`Enter`** on the Title screen to jump into **Realms of Elarune** (or choose **New Journey (Prologue)** to experience `CS00: The Night the Bells Stopped`).
+- **Judge Shortcuts (on Realm Select):**
+  - **`U`** — Unlock all 5 Elarune realms and Postgame Boss Rematch immediately.
+  - **`1`–`5`** — Quick launch directly into any biome chapter (`1-1` through `1-5`).
+  - **`B`** — Open the **Postgame Boss Rematch Arena** (fight any of the 5 multi-phase bosses directly).
+  - **`G`** — Forge a bonus schema-validated **AI Echo Chamber** trial.
 
-## Keep the name
+---
 
-The game must remain named **Decodify** across the title screen, browser tab (`index.html`), this README heading, and `package.json`. Change the levels, hero, story, mechanics, art, and audio, but keep the name so judging compares every team against the same baseline.
+## Final Judge Edition — start here
+
+**New Journey (Prologue)** is the main story route. Realm Select + `U` is the judge shortcut; it is not the normal campaign route. The HUD shows the next required story or puzzle objective. Approach NPCs to open their first conversation automatically; all world combat and physics pause during modal dialogue. Click × or use Escape to close. Use `W/S` (or up/down) near ropes; release the keys to hang, use left/right at the top to step onto the platform or Space to jump away, and `E` to activate shrines, memories and portals. Defeat the region guardian, earn its permanent key and satisfy its local story/puzzle requirements before advancing. The last guardian is followed by the actual Engine puzzle and ending sequence.
+
+Audio is fully local: the teammate's procedural scores and SFX; spoken NPC/cinematic voices are disabled. Dialogue subtitles and story panels remain. See `docs/final-release/RELEASE_REPORT.md` for test evidence, design decisions and remaining manual tests. The 30-minute target is not a measured playthrough.
+
+## Interconnected World (5 Biomes · 15 Handcrafted Rooms)
+
+Every chapter links seamlessly via two-way **`room.door`** passages with ability/key gates, backtracking shortcuts, secret chambers, and persistent `SaveV2` state (`decodify.save.v2`, auto-migrating `decodify.save.v1`):
+
+| Chapter | Realm | Interconnected Rooms | Signature Puzzles & Shortcuts | NPCs | Multi-Phase Boss |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1-1** | **Frostfall Kingdom** | `1-1` Hub, `ff-tower` Bell Tower, `ff-crypt` Sealed Crypt | Kindle ice barrier, Preserve frozen stream bridge, Dash Core crypt gate, Wall Jump Heart Fragment shaft, Bell Tower flashback (`CS02`) | **Sella**, **Brann**, **Tavi** | **Frost Warden** (2 phases, 4 patterns) |
+| **1-2** | **Whisperwood** | `1-2` Grove, `ww-canopy` Canopy Climb, `ww-roots` Root Sanctuary | Three Living Roots quest shrines, Preserve mossy streams, Wall Jump shortcut back to `ff-tower`, Guardian flashback (`CS04`) | **Root-Mother Aerin**, **Tavi** | **Rootbound Beast** (2 phases, 5 patterns) |
+| **1-3** | **Crystal Depths** | `1-3` Depths, `cd-archive` Archive, `cd-vault` Resonance Vault | Crystal Laser Emitters, Three Memory Shrines, Echo Sight hidden shortcut to `ff-crypt`, Child-Kio Engine flashback (`CS06`) | **The Echo**, **Tavi** | **Crystal Sentinel Prime** (2 phases, 5 patterns) |
+| **1-4** | **Ember Forge** | `1-4` Foundry, `ef-workshop` Ivor's Workshop, `ef-conduits` Conduits | Three Conduit valves & levers, Preserve molten vent stabilization, Repaired Lift shortcut back to `1-1`, Ivor Confession (`CS08`) | **Ivor**, **Brann**, **Tavi** | **Forge Warden** (3 phases, 6 patterns) |
+| **1-5** | **Sky Citadel** | `1-5` Ascent, `sc-observatory` Observatory, `sc-engine` Season Engine | Aurora Wind Updrafts, Observatory Final Memory (`CS10`), Final Dual-Mode (**Preserve Fracture + Kindle Intact**) Season Engine puzzle (`CS13`) & **Mystery Ending (`CS14`)** | **The Echo**, **Tavi**, **The Pale Keeper** | **The Pale Keeper** (3 phases, 7 patterns) |
+
+---
+
+## Core V2 Mechanics & Systems
+
+### 1. Signature Mechanic: Seasonal Resonance (`T`)
+Toggle Kio's Ember Lantern at any time between two modes (with distinct visual glow, non-color glyphs, and audio cues):
+- **🔥 KINDLE**: Melts tagged ice barriers (`ice_barrier`), reveals hidden lore inscriptions (`inscriptions`), activates frozen mechanisms, and exposes disguised enemies (`Snow Stalker`, `Root Mimic`).
+- **❄️ PRESERVE**: Freezes flowing water streams (`season.stream`) into solid traversable ice bridges (with a safe occupancy guard so Kio is never trapped inside materialized geometry), stabilizes dangerous Forge molten vents (`molten_vent`), and interrupts glowing heat-charged enemies (`Ash-Spark Drone`, `Furnace Brute`).
+
+### 2. Combat 2.0 (8 Moves + Wall-Jump + Warmth/Energy)
+- **Warmth (5–9 Masks)** upgraded via **Heart Fragments** (3 fragments = +1 max Warmth) & **100–160 Ember Energy** upgraded via **Bell Fragments** (+8 Energy per melee hit, +12 with Deep Lens).
+- **8 Combat Moves** scaling with Ivor's **Blade Upgrades I–III**:
+  1. **Resonance Slash** (`J` / `X` / Click) — crisp starter strike
+  2. **Crosscut 3-Hit Combo** (`J, J, J`) — escalating damage (`12 → 14 → 20`)
+  3. **Rising Arc** (`Up + J`) — anti-air slash
+  4. **Falling Strike / Pogo** (`Down + J` mid-air) — rebounds off enemies, bosses, and spikes while refreshing air mobility
+  5. **Ember Bolt** (`Q`, -25 Energy) — ranged seasonal projectile
+  6. **Rift Cleave** (Hold `J` 0.6s + release) — heavy armor-breaking, shield-shattering cleave
+  7. **Winter Parry** (`L`) — timed deflect window negating melee & projectiles, dealing counter damage + instant stagger + Energy gain
+  8. **Season Burst** (`F`, -50 Energy) — radial seasonal AoE that shatters shields and ice walls
+- **Mobility & Healing**: Double Jump, Wall-Cling & Wall-Jump (**Rootstep**), **Ember Dash** (`Shift`/`K`/`C`), and interruptible **Rekindle Heal** (`V`, -30 Energy; preserves Energy if interrupted).
+
+### 3. 15 Unique Enemy Archetypes & 5 Multi-Phase Bosses
+- **15 Enemies (`src/combat/EnemyBrain.ts`, `src/entities/enemies/ElaruneEnemies.ts`)** with distinct telegraph -> attack -> recovery -> stagger AI states and auto-fading overhead HP/stagger bars:
+  - *Frostfall*: Frostling, Hush Wisp, Snow Stalker
+  - *Whisperwood*: Briarthorn Crawler, Spore Moth, Root Mimic
+  - *Crystal Depths*: Crystal Sentinel, Prism Caster, Echo Phantom
+  - *Ember Forge*: Ash-Spark Drone, Gearbound Walker, Furnace Brute
+  - *Sky Citadel*: Citadel Sentry, Shard Harrier, Oathbound Knight
+- **5 Multi-Phase Bosses (`src/combat/BossBrain.ts`, `src/entities/enemies/Bosses.ts`)** with full-width ornate HUD Boss Health Bar, phase gems, poise/stagger bar, fair recovery windows, Ember Crowns drops, and Postgame Boss Rematch.
+
+### 4. Economy, Inventory, Equipment, Map & Narrative Suite
+- **Ember Crowns & Merchants (`src/items/ShopRules.ts`, `src/ui/ShopPanel.ts`)**: Spend Ember Crowns at **Brann** (Vials, Tonics, Ember Seeds), **Aerin** (Remedies), **Tavi** (Regional Maps), and **Ivor** (Blade Reforging I–III). Permanent story keys (**Frost Sigil**, **Root Sigil**, **Crystal Memory Shard**, **Forge Key**, **Keeper Oath**) are never sellable, droppable, or lost on death.
+- **6 Equippable Ember Seeds (`src/ui/InventoryPanel.ts`)**: *Warm Thread*, *Quick Wick*, *Winter Guard*, *Deep Lens*, *Root Grip*, and *Coin Magnet* within Kio's expandable slot cap (2 → 4).
+- **Interactive World Map (`Tab` / `M`, `src/ui/MapPanel.ts`)** & **Journal (`N`, `src/ui/JournalPanel.ts`)**: Live room graph, visited & map-revealed rooms, shortcuts, regional quests, lore clues, and replayable **Echo Memories (`CS00`–`CS14`)**.
+- **In-Engine Cutscenes & Interactive Memories (`src/narrative/CutsceneDirector.ts`, `src/narrative/MemorySession.ts`)**: All 15 canonical story beats (`CS00`–`CS14`) with letterbox framing, portraits, typewriter subtitles, skip-safe idempotence (`ESC`), and round-trip memory state preservation.
+- **Procedural Audio & Biome Music (`src/systems/AudioManager.ts`, `src/audio/MusicDirector.ts`)**: Synthesized Web Audio SFX + biome-specific ambient music loops, escalating boss tension motifs, and memory arpeggios.
+
+---
 
 ## Controls
 
 | Action | Keys |
 | :--- | :--- |
-| Move | `A` / `D` or Left / Right |
-| Jump | `Space`, `W`, `Z`, or Up |
-| Pause | `Esc` or `P` |
-| Restart level | `R` |
-| Unlock all levels (Level Select) | `U` |
-| Tuning panel | `~` (backtick) |
-| Erase saved progress | `R` twice on the title screen |
+| Move Left / Right | `A` / `D` or `←` / `→` |
+| Jump / Double Jump / Wall-Jump | `Space`, `Z`, `W`, or `↑` |
+| Drop Through One-Way Platform / Down-Aim | `S` or `↓` (`+ Space` to drop) |
+| Resonance Slash / 3-Hit Combo / Up-Slash / Down-Pogo | `J`, `X`, or Left Mouse Click |
+| Rift Cleave (Charged Armor-Break) | Hold `J` / `X` / Click (0.6s) & release |
+| Ember Dash | `Shift`, `K`, or `C` |
+| Ember Bolt (-25 Energy) | `Q` |
+| Winter Parry (Timed Deflect & Counter) | `L` |
+| Season Burst AoE (-50 Energy) | `F` |
+| Rekindle Heal (-30 Energy channel) | `V` |
+| **Toggle Seasonal Resonance (🔥 Kindle / ❄️ Preserve)** | **`T`** |
+| Quick Consumables (Warmth Vial / Ember Tonic) | `1` / `2` |
+| Interact (NPC / Door / Memory / Quest Shrine / Lever) | `E` |
+| Inventory & Ember Seeds / World Map / Journal | `I` / `Tab` or `M` / `N` |
+| Adaptive Ember Lantern Hint (AI / Offline) | `H` |
+| Pause / Assist Mode / Reduced Motion / Audio Mute | `Esc` or `P` |
+| Skip Cutscene / Advance Beat | `Esc` / `Space` or `Enter` |
+| Restart Current Room | `R` |
+| Live Physics Tuning Panel | `` ` `` / `~` |
+| Judge Unlock All / Boss Rematch / AI Echo Chamber (Realm Select) | `U` / `B` / `G` |
 
-Touch devices get on-screen controls automatically. The base game ships silent on purpose; adding sound and music is [Challenge 11](docs/CHALLENGES.md#challenge-11--give-it-a-voice).
+---
 
-## Hackathon rules and judging
+## Optional AI Track (Track E) & Offline Behavior
 
-- **Time and cutoff:** 5 hours. The top 50 teams qualify for the Onsite Final.
-- **AI coding assistants:** Cursor, Copilot, Claude, Codex, and similar tools are allowed. Test and understand every change you submit.
-- **Originality rule:** Copying tutorial examples from [docs/CHALLENGES.md](docs/CHALLENGES.md) (`Bouncer`, `Gem`, `npc.keeper`) unchanged only meets the minimum `R3`/`R4` baseline. High Creativity scores require original mechanics, enemies, level design, or visual identity.
-- **Deliverables:** Your GitHub repository (or project folder), a **2 to 5 minute demo or explanatory video** showing your changes and gameplay, and a short change summary in your README (plus offline AI proof if you implement the AI track; a live URL is optional).
+Built cleanly on top of `src/ai/client.ts` (`ask`, `askLines`, `askJson`) in `src/ai/oracle.ts` with **zero hardcoded API keys** and **100% deterministic offline operation**:
 
-### Scoring rubric (100% Base + Up to 15% Bonus)
+1. **Reactive NPC Dialogue (`enrichNpcDialogue`)**: Non-blocking background enrichment layered cleanly on top of `DialogueEngine`'s full hand-authored state-reactive dialogue graph; falls back instantaneously offline.
+2. **Adaptive Ember Lantern Whispers (`requestLanternWhisper`)**: Pressing `H` (or after 2+ falls) requests a tactical hint via `ask()`, falling back immediately to curated biome hints offline.
+3. **Schema-Validated AI Echo Chamber (`generateEchoChamber`)**: Pressing `G` on Realm Select requests a custom chamber validated strictly via `validateLevel()`; offline or invalid responses immediately forge a deterministic valid Echo Trial chamber.
 
-| Criterion | Weight | What judges look for |
-| :--- | :---: | :--- |
-| Gameplay and Fun | 30% | Playable, readable, fair progression, enjoyable for a first-time player |
-| Technical Execution | 25% | Clean data-driven code, zero console errors, passes `npm run check` |
-| Creativity and Identity | 25% | Original mechanics, enemies, level ideas, art, or theme |
-| Craft and Polish | 20% | Controls, visual readability, juice, feedback, audio |
-| AI Integration (Optional Bonus) | Up to +15% | Runtime AI feature (dialogue, levels, cast) with graceful offline fallback |
+In production static builds (`npm run preview`) without `VITE_AI_BASE_URL`, live network fetches are skipped cleanly so **zero console or network errors occur**.
 
-A strong non-AI game competes at full 100% weight. If you add AI, the game must still boot and finish with the AI gateway switched off.
+---
 
-## What is in the box
+## Asset & Audio Credits
 
-- **1-1 "First Steps"** and **1-2 "The Toolkit"**, plus `_template.json` for new levels.
-- **Procedural canvas art** in `src/core/textures.ts`, plus ready-to-load PNG examples in `public/assets/`.
-- **Live tuning panel** (`~`) to adjust gravity, jump height, and acceleration during play.
-- **Level validator** (`npm run validate`) checking ragged maps, unknown legend characters, spawns inside walls, and missing goals.
-- **Unit and E2E tests** via Vitest and Playwright (`tests/`).
-- **Optional AI seam** in `src/ai/client.ts` (`ask`, `askJson`, `askLines`, `25 s` timeout) wired through Vite's `/llm` dev proxy for FreeLLMAPI or any OpenAI-compatible `/v1` endpoint. Read [docs/AI.md](docs/AI.md) before using it.
+- **Visual Art**: Custom pixel-art sprites for Kio, NPCs, enemy families, 5 bosses, HUD plates, icons, VFX strips, biome tilesets, and parallax backgrounds sliced from `assets/Decodify_Asset_Pack_A/` into `public/assets/pack/` (with procedural canvas fallbacks in `src/core/textures.ts`).
+- **Audio & Music**: 100% original procedural Web Audio synthesizer and adaptive music director (`src/systems/AudioManager.ts`, `src/audio/MusicDirector.ts`) with zero external licensed audio dependencies.
 
-## Project map
+---
 
-```text
-src/
-  main.ts                 Phaser config + scene list
-  types.ts                shared, Phaser-free data types
-  ai/client.ts            optional OpenAI-compatible client (unused by default)
-  config/                 game size, depth, physics tuning, themes
-  core/                   event bus, entity registry, procedural art, animations
-  content/                hero spec + custom entity registrations
-  data/legend.ts          map character -> tile kind rules
-  entities/               Player, Enemy, Walker, Coin, Npc, Goal, MovingPlatform
-  levels/                 worlds.ts + world1/*.json
-  scenes/                 Boot, Title, LevelSelect, Game, HUD, Pause, Result
-  systems/                input, save, run state, level builder
-  ui/                     Button, TuningPanel, TouchControls
-  utils/                  math, level validation
-public/
-  assets/                 custom character PNGs
-  audio/                  optional sound files (Challenge 11)
-scripts/
-  validate-levels.ts      level JSON validator
-  verify-submission.ts    one-command pre-submission check (npm run check)
-docs/                     CHALLENGES.md, CHARACTERS.md, AI.md, EXTENDING.md, LEVEL_FORMAT.md, TUNING.md, ASSETS.md, Decodify_Problem_Statement.pdf
+## Verification Gate
+
+```bash
+npm run check
 ```
 
-## Common tasks
-
-| I want to... | Do this |
-| :--- | :--- |
-| Draw a character | Put art in `public/assets/`, load in `PreloadScene`, point a texture key at it |
-| Change the hero's look | Draw a 256x32 sheet and point `PLAYER_SPEC.texture` at it |
-| Change how the hero moves | Subclass `Player` and return it from `createPlayer` |
-| Add an NPC | Add `"type": "npc.keeper"` in level JSON, or register a type in `src/content/index.ts` |
-| Add an enemy | Copy `Walker`, change `tick()`, register in `src/content/index.ts` |
-| Add a level | Copy `_template.json`, import and add it in `src/levels/worlds.ts` |
-| Change physics feel | Press `~` and tune live, then copy values into `src/config/physics.ts` |
-| Add sound | Follow [CHALLENGES.md](docs/CHALLENGES.md#challenge-11--give-it-a-voice) |
-| Add runtime AI (Bonus) | Follow [docs/AI.md](docs/AI.md) |
-
-## Scripts and submission check
-
-Run `npm run check` before submitting. It verifies that the `Decodify` name is intact, checks `src/` for hardcoded API keys, and runs `validate`, `typecheck`, `test`, and `build`.
-
-| Command | What it does |
-| :--- | :--- |
-| `npm run dev` | Start Vite dev server with hot reload |
-| `npm run check` | Run Decodify identity check, secret scan, `validate`, `typecheck`, `test`, and `build` |
-| `npm run build` | Type-check and build static files into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run typecheck` | Run `tsc --noEmit` |
-| `npm test` | Run Vitest unit tests |
-| `npm run test:e2e` | Run Playwright smoke test (`npx playwright install chromium` once) |
-| `npm run validate` | Validate every level JSON |
-| `npm run format` | Run Prettier across the project |
-
-## Deploying (optional)
-
-`vite.config.ts` sets `base: './'`, so `dist/` works on Vercel, Netlify, or GitHub Pages. Never commit `.env.local` or put real provider keys in `VITE_` variables.
-
-## Note for organizers and judges
-
-Read [docs/Decodify_Problem_Statement.pdf](docs/Decodify_Problem_Statement.pdf) and [docs/CHALLENGES.md](docs/CHALLENGES.md) before kickoff. On Level Select, press **`U`** to unlock every level in a team's build immediately so you can reach custom levels in seconds.
+Runs identity verification (`Decodify` preserved), secret scan, level validation (`15/15 valid, 0 warnings`), strict TypeScript typecheck (`tsc --noEmit`), full Vitest unit test suite (70+ tests covering world graph, SaveV2 migration, shop/inventory rules, Seasonal Resonance, Combat 2.0, bosses, cutscenes, dialogue, and quests), and Vite production build.

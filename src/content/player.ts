@@ -1,22 +1,21 @@
-import { Player } from '@/entities/Player';
+import { PACK } from '@/core/packAssets';
+import { KioPlayer } from '@/entities/KioPlayer';
+import type { Player } from '@/entities/Player';
 import type { GameScene } from '@/scenes/GameScene';
 
 /**
- * ┌──────────────────────────────────────────────────────────────────┐
- * │  YOUR CHARACTER LIVES HERE                                       │
- * └──────────────────────────────────────────────────────────────────┘
- *
- * The hero sheet is 8 frames of 32×32 in this order:
- *
- *   0 idle | 1 2 3 4 run | 5 jump | 6 fall | 7 hurt
- *
- * To use your own art:
- *   1. draw/save a PNG with that exact layout (256×32)
- *   2. load it in PreloadScene:  this.load.spritesheet('my-hero', 'assets/hero.png', { frameWidth: 32, frameHeight: 32 })
- *   3. set `texture: 'my-hero'` below
- *
- * To change abilities, subclass Player and return it from `createPlayer`.
- * docs/EXTENDING.md walks through both.
+ * Kio — The Last Ember Keeper.
+ * 56 frames of 64x64 sliced from kio_s_ember_lantern_sprite_atlas.png:
+ *   0..7   idle
+ *   8..15  run
+ *   16..21 jump
+ *   22..25 fall
+ *   26..29 land
+ *   30..35 attack
+ *   36..39 dash
+ *   40..42 hurt
+ *   43..48 death
+ *   49..55 lantern
  */
 export interface PlayerSpec {
   texture: string;
@@ -26,27 +25,34 @@ export interface PlayerSpec {
     run: number[];
     jump: number[];
     fall: number[];
+    land?: number[];
+    attack?: number[];
+    dash?: number[];
     hurt: number[];
+    death?: number[];
+    lantern?: number[];
   };
   runFrameRate: number;
 }
 
 export const PLAYER_SPEC: PlayerSpec = {
-  // TODO(workshop): change this to your own spritesheet key (challenge 4).
-  texture: 'hero',
-  body: { width: 16, height: 24, offsetX: 8, offsetY: 5 },
+  texture: PACK.kio,
+  body: { width: 20, height: 34, offsetX: 22, offsetY: 28 },
   anims: {
-    idle: [0],
-    run: [1, 2, 3, 4],
-    jump: [5],
-    fall: [6],
-    hurt: [7],
+    idle: [0, 1, 2, 3, 4, 5, 6, 7],
+    run: [8, 9, 10, 11, 12, 13, 14, 15],
+    jump: [16, 17, 18, 19, 20, 21],
+    fall: [22, 23, 24, 25],
+    land: [26, 27, 28, 29],
+    attack: [30, 31, 32, 33, 34, 35],
+    dash: [36, 37, 38, 39],
+    hurt: [40, 41, 42],
+    death: [43, 44, 45, 46, 47, 48],
+    lantern: [49, 50, 51, 52, 53, 54, 55],
   },
-  runFrameRate: 12,
+  runFrameRate: 13,
 };
 
-/** Swap this for your own subclass to change how the hero moves. */
 export function createPlayer(scene: GameScene, x: number, y: number): Player {
-  // TODO(workshop): return your own Player subclass here (challenge 8).
-  return new Player(scene, x, y, PLAYER_SPEC);
+  return new KioPlayer(scene, x, y, PLAYER_SPEC);
 }

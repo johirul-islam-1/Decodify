@@ -1,0 +1,349 @@
+{
+  "id": "1-3",
+  "world": 1,
+  "chapterId": "1-3",
+  "isSubRoom": false,
+  "name": "Crystal Depths",
+  "subtitle": "Act III — The Broken Memory",
+  "theme": "crystal",
+  "musicTrack": "crystal",
+  "playerStart": {
+    "x": 3,
+    "y": 13
+  },
+  "spawnPoints": {
+    "start": {
+      "x": 3,
+      "y": 13
+    },
+    "default": {
+      "x": 3,
+      "y": 13
+    },
+    "from_whisperwood": {
+      "x": 3,
+      "y": 13
+    },
+    "from_archive": {
+      "x": 30,
+      "y": 13
+    },
+    "from_vault": {
+      "x": 56,
+      "y": 13
+    },
+    "from_forge": {
+      "x": 95,
+      "y": 13
+    },
+    "hearth": {
+      "x": 68,
+      "y": 13
+    }
+  },
+  "exits": [
+    {
+      "id": "door-1-3-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_crystal",
+      "label": "Whisperwood Ascent",
+      "direction": "left"
+    },
+    {
+      "id": "door-1-3-to-archive",
+      "targetRoomId": "cd-archive",
+      "targetSpawnId": "from_hub",
+      "label": "Archive of Echoes",
+      "direction": "up"
+    },
+    {
+      "id": "door-1-3-to-vault",
+      "targetRoomId": "cd-vault",
+      "targetSpawnId": "from_hub",
+      "label": "Resonance Vault",
+      "direction": "down"
+    },
+    {
+      "id": "door-1-3-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_crystal",
+      "label": "Ember Forge Passage",
+      "direction": "right",
+      "requires": {
+        "items": [
+          "crystal_memory_shard"
+        ]
+      }
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    "=": "oneway",
+    "^": "spike",
+    "S": "spring"
+  },
+  "hint": "Decode Three Ancient Memory Shrines! Parry beams with L, fire Ember Bolts (Q), or hold J for Rift Cleave.",
+  "map": [
+    "######################################################################################################",
+    "######################################################################################################",
+    "######################################################################################################",
+    "#....................................................................................................#",
+    "#....................................................................................................#",
+    "#....................................................................................................#",
+    "#....................................................................................................#",
+    "#....................................................................................................#",
+    "#...................=======..............=======.....................................................#",
+    "#...............................................#####................................................#",
+    "#....................................................................................................#",
+    "#..........=======...............======..................=======.........======....======............#",
+    "#....................................................................................................#",
+    "#....................................................................................................#",
+    "#...................^^.S.............^^............S......^^.........................................#",
+    "#########################...#########################...##############################################",
+    "#########################...#########################...##############################################",
+    "#########################...#########################...##############################################"
+  ],
+  "objects": [
+    {
+      "type": "prop",
+      "prop": "shrineEcho",
+      "x": 6,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "shrineEcho",
+      "x": 65,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "laserEmitter",
+      "x": 16,
+      "y": 14
+    },
+    {
+      "type": "prop",
+      "prop": "laserEmitter",
+      "x": 34,
+      "y": 14
+    },
+    {
+      "type": "npc.echo",
+      "x": 8,
+      "y": 14,
+      "name": "The Echo",
+      "lines": [
+        "You seek spring in a locked world. Ask first why it was locked.",
+        "Decode three Ancient Memory Shrines across the Depths and the Archive to see the fracture.",
+        "Use Ember Bolt (Q) or Winter Parry (L) to break Crystal Sentinel guards."
+      ]
+    },
+    {
+      "type": "npc.tavi",
+      "x": 13,
+      "y": 14,
+      "name": "Tavi the Cartographer",
+      "lines": [
+        "Careful down here — the Resonance Vault hides a secret Echo Sight tunnel back to Frostfall!",
+        "Press E to purchase the Crystal Depths Region Map."
+      ]
+    },
+    {
+      "type": "room.door",
+      "x": 2,
+      "y": 14,
+      "doorId": "door-1-3-to-1-2",
+      "targetRoomId": "1-2",
+      "targetSpawnId": "from_crystal",
+      "label": "Whisperwood Ascent",
+      "direction": "left"
+    },
+    {
+      "type": "room.door",
+      "x": 30,
+      "y": 14,
+      "doorId": "door-1-3-to-archive",
+      "targetRoomId": "cd-archive",
+      "targetSpawnId": "from_hub",
+      "label": "Archive of Echoes",
+      "direction": "up"
+    },
+    {
+      "type": "room.door",
+      "x": 56,
+      "y": 14,
+      "doorId": "door-1-3-to-vault",
+      "targetRoomId": "cd-vault",
+      "targetSpawnId": "from_hub",
+      "label": "Resonance Vault",
+      "direction": "down"
+    },
+    {
+      "type": "room.door",
+      "x": 95,
+      "y": 14,
+      "doorId": "door-1-3-to-1-4",
+      "targetRoomId": "1-4",
+      "targetSpawnId": "from_crystal",
+      "label": "Ember Forge Passage",
+      "direction": "right",
+      "requires": {
+        "items": [
+          "crystal_memory_shard"
+        ]
+      }
+    },
+    {
+      "type": "quest.node",
+      "x": 23,
+      "y": 7,
+      "id": "cd-mem-1",
+      "questId": "crystal_memories",
+      "stepId": "mem_1",
+      "label": "Decode Depths Resonance Shrine",
+      "requiresMode": "kindle"
+    },
+    {
+      "type": "hazard.beam",
+      "x": 16,
+      "y": 14,
+      "length": 4,
+      "cycleMs": 2900,
+      "phase": 0
+    },
+    {
+      "type": "hazard.beam",
+      "x": 34,
+      "y": 14,
+      "length": 4,
+      "cycleMs": 2700,
+      "phase": 900
+    },
+    {
+      "type": "hazard.beam",
+      "x": 44,
+      "y": 8,
+      "length": 4,
+      "cycleMs": 3000,
+      "phase": 1500
+    },
+    {
+      "type": "icewall",
+      "x": 48,
+      "y": 14
+    },
+    {
+      "type": "relic",
+      "x": 50,
+      "y": 13,
+      "id": "sigil-crystal",
+      "name": "Crystal Memory Shard",
+      "kind": "sigil",
+      "icon": "sigilCrystal",
+      "lore": "Vision: the ancient keepers argued in terror as rot crept into the Engine."
+    },
+    {
+      "type": "pickup.item",
+      "x": 21,
+      "y": 7,
+      "id": "vial-crystal-depths",
+      "itemId": "warmth_vial",
+      "amount": 1
+    },
+    {
+      "type": "coin",
+      "x": 12,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 15,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 26,
+      "y": 11
+    },
+    {
+      "type": "coin",
+      "x": 36,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 43,
+      "y": 7
+    },
+    {
+      "type": "coin",
+      "x": 60,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 62,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 75,
+      "y": 10
+    },
+    {
+      "type": "coin",
+      "x": 85,
+      "y": 10
+    },
+    {
+      "type": "enemy.sentinel",
+      "x": 19,
+      "y": 14
+    },
+    {
+      "type": "enemy.prism_caster",
+      "x": 26,
+      "y": 8
+    },
+    {
+      "type": "enemy.echo_phantom",
+      "x": 42,
+      "y": 14
+    },
+    {
+      "type": "enemy.wisp",
+      "x": 54,
+      "y": 9
+    },
+    {
+      "type": "enemy.sentinel",
+      "x": 62,
+      "y": 14
+    },
+    {
+      "type": "checkpoint",
+      "x": 68,
+      "y": 14,
+      "label": "Resonance Shrine"
+    },
+    {
+      "type": "boss.crystal",
+      "x": 82,
+      "y": 14,
+      "gateId": "crystal-gate"
+    },
+    {
+      "type": "gate",
+      "x": 91,
+      "y": 14,
+      "gateId": "crystal-gate",
+      "style": "crystal"
+    },
+    {
+      "type": "goal",
+      "x": 98,
+      "y": 14
+    }
+  ]
+}
