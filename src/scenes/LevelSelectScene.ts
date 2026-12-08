@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { generateEchoChamber } from '@/ai/oracle';
 import { campaignState } from '@/campaign/CampaignState';
 import { saveV2 } from '@/campaign/SaveV2';
+import { accessibleRealmIds, toggleJudgeMode } from '@/campaign/releaseRules';
 import { DEPTH, GAME, SCENES } from '@/config/game';
 import { resolveTheme } from '@/config/theme';
 import { createBackground, type ParallaxBackdrop } from '@/core/background';
@@ -55,7 +56,7 @@ const REMATCH_BOSSES: RematchBossSpec[] = [
 /**
  * Elarune Realm Select.
  * Preserves:
- *  - `U` judge unlock-all shortcut calling `save.unlockAll(...)`
+ *  - `U` temporary judge unlock-all / relock toggle (never written to saves)
  *  - `ENTER` / `SPACE` to launch selected realm
  *  - `1`-`5` quick launch
  *  - `G` AI Echo Chamber generator
@@ -70,6 +71,7 @@ export class LevelSelectScene extends Phaser.Scene {
   private aiStatusText!: Phaser.GameObjects.Text;
   private generatingEcho = false;
   private judgeMode = false;
+  private accessibleRealms = new Set<string>();
 
   // Boss Rematch overlay
   private rematchUnlocked = false;
@@ -82,9 +84,14 @@ export class LevelSelectScene extends Phaser.Scene {
     super(SCENES.LEVEL_SELECT);
   }
 
-  create(data?: { openRematch?: boolean; judgeMode?: boolean }): void {
-    this.judgeMode = Boolean(data?.judgeMode);
+  create(data?: { openRematch?: boolean }): void {
     if (campaignState.isJudgePreview) campaignState.exitJudgePreview();
+    const saved = saveV2.loadWithMetadata();
+    if (saved.source !== 'default') campaignState.load(saved.state);
+    const realmIds = WORLDS.flatMap((w) => w.levels.map((l) => l.id));
+    this.accessibleRealms = new Set(accessibleRealmIds(
+      realmIds, campaignState.state.completedChapters, this.judgeMode,
+    ));
     this.cards = [];
     this.generatingEcho = false;
     this.rematchOpen = false;
@@ -206,7 +213,7 @@ export class LevelSelectScene extends Phaser.Scene {
       .text(
         GAME.WIDTH / 2,
         GAME.HEIGHT - 26,
-        '← → Select · ENTER Play · 1-5 Quick · G Echo Trial · B Boss Rematch · U Unlock All · ESC Back',
+        `← → Select · ENTER Play · 1-5 Quick · G Echo · B Rematch · U ${this.judgeMode ? 'Relock (JUDGE ON)' : 'Unlock All (JUDGE OFF)'} · ESC Back`,
         {
           fontFamily: GAME.MONO,
           fontSize: '11px',
@@ -269,15 +276,17 @@ export class LevelSelectScene extends Phaser.Scene {
         this.cameras.main.shake(100, 0.003);
       }
     });
-    // Judge Shortcut (Rule: NEVER remove U unlockAll on Level Select)
-    this.input.keyboard?.on('keydown-U', () => {
-      save.unlockAll(WORLDS.flatMap((w) => w.levels.map((l) => l.id)));
-      this.scene.restart({judgeMode:true});
+    // The mandatory U judge shortcut is reversible, session-only and repeat-safe.
+    this.input.keyboard?.on('keydown-U', (event: KeyboardEvent) => {
+      if (event.repeat || this.generatingEcho) return;
+      this.judgeMode = toggleJudgeMode(this.judgeMode);
+      this.scene.restart({});
     });
     this.input.keyboard?.on('keydown-ESC', () => {
       if (this.rematchOpen) {
         this.closeRematchModal();
       } else {
+        this.judgeMode = false;
         this.scene.start(SCENES.TITLE);
       }
     });
@@ -299,20 +308,11 @@ export class LevelSelectScene extends Phaser.Scene {
   }
 
   private isBossRematchUnlocked(): boolean {
-    if (save.bestFor('1-5')) return true;
-    // Also unlocked via judge shortcut `U` when all 5 realms are unlocked
-    const allIds = WORLDS.flatMap((w) => w.levels.map((l) => l.id));
-    if (allIds.length >= 5 && allIds.every((id) => save.isUnlocked(id))) return true;
-    const v2 = campaignState.state.isJudgePreview ? campaignState.state : saveV2.load();
-    return (
-      v2.isJudgePreview ||
-      v2.completedChapters.includes('1-5') ||
-      v2.defeatedBosses.includes('pale_keeper')
-    );
+    return this.judgeMode || campaignState.state.completedChapters.includes('1-5');
   }
 
   private createCard(world: World, level: LevelDef, localIndex: number, y: number): void {
-    const unlocked = save.isUnlocked(level.id);
+    const unlocked = this.accessibleRealms.has(level.id);
     const count = world.levels.length;
     const width = count <= 3 ? 230 : 168;
     const height = 220;
@@ -527,6 +527,7 @@ export class LevelSelectScene extends Phaser.Scene {
     this.scene.start(SCENES.GAME, {
       levelId: boss.levelId,
       bossRematch: true,
+      judgePreview: true,
       bossId: boss.bossId,
     });
   }
@@ -554,13 +555,13 @@ export class LevelSelectScene extends Phaser.Scene {
     const card = this.cards[this.selected];
     if (!card) return;
 
-    if (card.locked) {
+    if (card.locked || !this.accessibleRealms.has(card.level.id)) {
       this.cameras.main.shake(120, 0.004);
       return;
     }
 
     gameState.startRun(card.level.id);
-    this.scene.start(SCENES.GAME, { levelId: card.level.id, judgePreview: this.judgeMode || !campaignState.state.unlockedChapters.includes(card.level.id) });
+    this.scene.start(SCENES.GAME, { levelId: card.level.id, judgePreview: this.judgeMode });
   }
 
   private async launchAiEchoChamber(): Promise<void> {

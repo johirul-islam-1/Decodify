@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { accessibleRealmIds, toggleJudgeMode } from '@/campaign/releaseRules';
 import {
   CampaignStateManager,
   ENERGY_BASE,
@@ -72,7 +73,8 @@ describe('SaveV2 persistence & V1 migration', () => {
 
     expect(loaded.source).toBe('v1_migrated');
     expect(loaded.state.version).toBe(2);
-    expect(loaded.state.unlockedChapters).toEqual(['1-1', '1-2', '1-3']);
+    // Legacy unlock flags may have been permanently written by the old U shortcut.
+    expect(loaded.state.unlockedChapters).toEqual(['1-1']);
     expect(loaded.state.bestScores['1-1']).toEqual({ coins: 24, score: 1400 });
     // Does not invent boss defeats, keys, or abilities
     expect(loaded.state.defeatedBosses).toEqual([]);
@@ -552,5 +554,35 @@ describe('Interconnected World Graph & RoomTransitions', () => {
     );
     expect(validReturn.ok).toBe(true);
     expect(stateMgr.state.currentRoomId).toBe('1-1');
+  });
+});
+
+describe('Realm Select access and reversible judge toggle', () => {
+  const ids = ['1-1', '1-2', '1-3', '1-4', '1-5'];
+  it('starts locked, even when an old save contains all five unlock flags', () => {
+    const storage = memoryStorage();
+    const manager = new SaveV2Manager(storage);
+    manager.save(createDefaultCampaignState({ unlockedChapters: ids, crowns: 42 }));
+    const story = manager.load();
+    expect(accessibleRealmIds(ids, story.completedChapters)).toEqual(['1-1']);
+    expect(story.crowns).toBe(42);
+  });
+  it('toggles all levels without mutating storage and preserves earned story access', () => {
+    const storage = memoryStorage();
+    const manager = new SaveV2Manager(storage);
+    manager.save(createDefaultCampaignState({ completedChapters: ['1-1'], unlockedChapters: ids, crowns: 75 }));
+    const before = storage.getItem(SAVE_V2_KEY);
+    const story = manager.load();
+    const mode = toggleJudgeMode(false);
+    expect(accessibleRealmIds(ids, story.completedChapters, mode)).toEqual(ids);
+    expect(toggleJudgeMode(mode, true)).toBe(true);
+    expect(accessibleRealmIds(ids, story.completedChapters, toggleJudgeMode(mode))).toEqual(['1-1', '1-2']);
+    expect(storage.getItem(SAVE_V2_KEY)).toBe(before);
+    expect(accessibleRealmIds(ids, manager.load().completedChapters)).toEqual(['1-1', '1-2']);
+  });
+  it('requires sequential completion and unlocks the next realm only', () => {
+    expect(accessibleRealmIds(ids, ['1-4'])).toEqual(['1-1']);
+    expect(accessibleRealmIds(ids, ['1-1', '1-2'])).toEqual(['1-1', '1-2', '1-3']);
+    expect(accessibleRealmIds(ids, ids)).toEqual(ids);
   });
 });

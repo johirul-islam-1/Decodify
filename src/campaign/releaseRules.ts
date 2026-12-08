@@ -39,3 +39,22 @@ export function bossApproach(x:number, target:number, home:number, desiredGap:nu
 export function rewardForKill(n:number): string {
   return n===1?'warmth_vial':n===2?'ember_tonic':n===3?'heart_fragment':n===4?'bell_fragment': n===5?'warmth_vial':'';
 }
+
+/** Realm Select access is independent of legacy persistent judge unlock flags. */
+export function accessibleRealmIds(
+  realmIds: readonly string[], completedChapters: readonly string[], judgeMode = false,
+): string[] {
+  if (judgeMode) return [...realmIds];
+  const completed = new Set(completedChapters);
+  const accessible: string[] = [];
+  for (const id of realmIds) {
+    accessible.push(id);
+    if (!completed.has(id)) break;
+  }
+  return accessible;
+}
+
+/** Ignore operating-system key repeat so a held U cannot repeatedly toggle. */
+export function toggleJudgeMode(current: boolean, repeat = false): boolean {
+  return repeat ? current : !current;
+}

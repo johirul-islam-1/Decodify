@@ -159,14 +159,7 @@ or one that walks faster when the player is close. Everything you need is in
 
 6. `npm run validate`, then `npm run dev`.
 
-**Testing a locked new level:** the game unlocks the next level when you beat the previous one. On the Level Select screen, press **`U`** to unlock all levels immediately (useful while testing and for judges), or paste this in the browser console and reload:
-
-```js
-localStorage.setItem(
-  'decodify.save.v1',
-  JSON.stringify({ version: 1, unlocked: ['1-1', '1-2', '1-3'], best: {} }),
-);
-```
+**Testing a locked new level:** the game unlocks the next realm after completing the preceding story chapter. On Realm Select, press **`U`** to temporarily unlock all registered realms for judges, then press **`U`** again to restore story-only access. The toggle does not change the campaign save.
 
 **Done when:** the card appears, it is playable, and finishing it saves a best.
 

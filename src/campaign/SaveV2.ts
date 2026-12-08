@@ -38,17 +38,13 @@ function tryParseJson(raw: string | null): unknown {
 
 /**
  * Migrates a V1 SaveData blob (`decodify.save.v1`) into a clean CampaignSaveV2.
- * Preserves unlocked chapter IDs and best scores without fabricating boss
- * defeats, keys, or abilities that the player has not earned in V2.
+ * Preserves best scores. V1 unlock flags are not proof of completion because
+ * the legacy U shortcut persisted them. V2 progression must be earned in V2.
  */
 export function migrateV1ToV2(v1Raw: Partial<SaveData> | null | undefined): CampaignSaveV2 {
   if (!v1Raw || typeof v1Raw !== 'object' || v1Raw.version !== 1) {
     return createDefaultCampaignState();
   }
-
-  const unlockedChapters = Array.isArray(v1Raw.unlocked)
-    ? ['1-1', ...v1Raw.unlocked.filter((id): id is string => typeof id === 'string' && id.length > 0)]
-    : ['1-1'];
 
   const bestScores: Record<string, BestScoreEntry> = {};
   if (v1Raw.best && typeof v1Raw.best === 'object') {
@@ -63,7 +59,6 @@ export function migrateV1ToV2(v1Raw: Partial<SaveData> | null | undefined): Camp
   }
 
   return createDefaultCampaignState({
-    unlockedChapters: [...new Set(unlockedChapters)],
     bestScores,
   });
 }

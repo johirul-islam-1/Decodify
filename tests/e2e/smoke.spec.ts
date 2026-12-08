@@ -56,3 +56,34 @@ test('rope holds after release and right dismount lands on the upper platform', 
   await page.waitForFunction((y)=>{const g=(window as any).__DECODIFY__.scene.getScene('Game');return !g.ropeClimbing&&g.player.body.blocked.down&&Math.abs(g.player.body.bottom-y)<4;},surface);
   expect(errors).toEqual([]);
 });
+
+test('U toggles all realms without persisting legacy unlocks and relocks unearned stages', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('decodify.save.v1', JSON.stringify({ version: 1, unlocked: ['1-1','1-2','1-3','1-4','1-5'], best: {} }));
+  });
+  await page.goto('/');
+  await page.waitForFunction(() => (window as any).__DECODIFY__?.scene.isActive('Title'));
+  await page.keyboard.press('Enter');
+  const waitForCards = (locks: boolean[]) => page.waitForFunction((expected) => {
+    const game = (window as any).__DECODIFY__;
+    if (!game?.scene.isActive('LevelSelect')) return false;
+    const cards = game.scene.getScene('LevelSelect').cards;
+    return JSON.stringify(cards.map((c: any) => c.locked)) === JSON.stringify(expected);
+  }, locks);
+  await waitForCards([false,true,true,true,true]);
+  const savedBefore = await page.evaluate(() => localStorage.getItem('decodify.save.v2'));
+  await page.keyboard.press('u');
+  await waitForCards([false,false,false,false,false]);
+  await page.keyboard.press('u');
+  await waitForCards([false,true,true,true,true]);
+  await page.keyboard.press('5');
+  await waitForCards([false,true,true,true,true]);
+  expect(await page.evaluate(() => (window as any).__DECODIFY__.scene.isActive('Game'))).toBe(false);
+  expect(await page.evaluate(() => localStorage.getItem('decodify.save.v2'))).toBe(savedBefore);
+  await page.keyboard.press('u');
+  await waitForCards([false,false,false,false,false]);
+  await page.reload();
+  await page.waitForFunction(() => (window as any).__DECODIFY__?.scene.isActive('Title'));
+  await page.keyboard.press('Enter');
+  await waitForCards([false,true,true,true,true]);
+});

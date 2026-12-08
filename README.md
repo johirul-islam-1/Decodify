@@ -27,7 +27,7 @@ Open the Vite URL in your browser:
 
 ## Final Judge Edition — start here
 
-**New Journey (Prologue)** is the main story route. Realm Select + `U` is the judge shortcut; it is not the normal campaign route. The HUD shows the next required story or puzzle objective. Approach NPCs to open their first conversation automatically; all world combat and physics pause during modal dialogue. Click × or use Escape to close. Use `W/S` (or up/down) near ropes; release the keys to hang, use left/right at the top to step onto the platform or Space to jump away, and `E` to activate shrines, memories and portals. Defeat the region guardian, earn its permanent key and satisfy its local story/puzzle requirements before advancing. The last guardian is followed by the actual Engine puzzle and ending sequence.
+**New Journey (Prologue)** is the main story route. Realm Select + `U` toggles temporary Judge Mode on/off. Only the first realm and realms earned by completing the preceding story chapters are accessible with Judge Mode off. The toggle never writes unlocks to the story save; reloading the page disables it. The HUD shows the next required story or puzzle objective. Approach NPCs to open their first conversation automatically; all world combat and physics pause during modal dialogue. Click × or use Escape to close. Use `W/S` (or up/down) near ropes; release the keys to hang, use left/right at the top to step onto the platform or Space to jump away, and `E` to activate shrines, memories and portals. Defeat the region guardian, earn its permanent key and satisfy its local story/puzzle requirements before advancing. The last guardian is followed by the actual Engine puzzle and ending sequence.
 
 Audio is fully local: the teammate's procedural scores and SFX; spoken NPC/cinematic voices are disabled. Dialogue subtitles and story panels remain. See `docs/final-release/RELEASE_REPORT.md` for test evidence, design decisions and remaining manual tests. The 30-minute target is not a measured playthrough.
 
@@ -106,7 +106,7 @@ Toggle Kio's Ember Lantern at any time between two modes (with distinct visual g
 | Skip Cutscene / Advance Beat | `Esc` / `Space` or `Enter` |
 | Restart Current Room | `R` |
 | Live Physics Tuning Panel | `` ` `` / `~` |
-| Judge Unlock All / Boss Rematch / AI Echo Chamber (Realm Select) | `U` / `B` / `G` |
+| Toggle Judge Unlock All / Boss Rematch / AI Echo Chamber (Realm Select) | `U` / `B` / `G` |
 
 ---
 
